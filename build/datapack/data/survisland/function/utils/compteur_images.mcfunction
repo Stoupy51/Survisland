@@ -5,13 +5,13 @@
 #
 
 # Rendered by stewbeet.plugins.auto.text_renders from assets/textures/compteur_rat/
-execute if score #compteur survisland.data matches 8 run return run title @a subtitle {"text": "耡耢耣耤耥耦耧耢耨耩耢耪耤耫耬耭耢耨耮耢耯耤耰耤耱耲耨耳耢耴耢耵耲耶耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 7 run return run title @a subtitle {"text": "耷耢耸耹耺耻耼耢耨耽耢耾耤耿聀聁耢耨聂耢聃耤聄耬聅耢耨聆耢聇耢聈耲聉耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 6 run return run title @a subtitle {"text": "聊耢聋耢职耲聍耢耨聎耢聏耤聐聑耢耨聒耢聓耤联耤聕耢耨聖耢聗耤聘耦聙耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 5 run return run title @a subtitle {"text": "聚耢聛耤聜聝耢耨聞耢聟耤聠耤聡耢耨聢耢聣耤聤聥聦耢耨聧耢聨耢聩耲聪耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 4 run return run title @a subtitle {"text": "聫耢聬耢聭耲聮耢耨聯耢聰耤聱耤聲聳耨聴耢聵耤聶耤職聸耨聹耢聺耢聻耲聼耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 3 run return run title @a subtitle {"text": "聽耢聾耤聿耲肀耢耨肁耤肂耤肃耤肄耲耨肅耤肆耤肇耬肈耢耨肉耤肊耤肋肌耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 2 run return run title @a subtitle {"text": "肍耢肎耢肏耲肐耢耨肑聀肒耤肓耤肔耢耨肕耤肖耤肗聥肘耢耨肙耢肚耢肛耲肜耢","font": "survisland:renders"}
-execute if score #compteur survisland.data matches 1 run return run title @a subtitle {"text": "肝耢肞耢肟耲肠耢耨股耢肢耤肣肤耢耨肥耢肦耤肧聀肨耢耨肩耢肪耤肫耻肬耢","font": "survisland:renders"}
-title @a subtitle {"text": "肭耢肮耢肯耲肰耢耨肱耤育耤肳耤肴耨肵耤肶耤肷耤肸耨肹耤肺聀肻耬肼","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 8 run return run title @a subtitle {"text": "耡耢耣耤耥耦耧耢耨耩耢耪耤耫耬耭耢耨耮耢耯耤耰耤耱耲耨耳耢耴耢耵耲耶耷","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 7 run return run title @a subtitle {"text": "耸耢耹耺耻耼耽耢耨耾耢耿耤聀耷聁耢耨聂耢聃耤聄耬聅耢耨聆耢聇耢聈耲聉聊","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 6 run return run title @a subtitle {"text": "聋耢职耢聍耲聎耢耨聏耢聐耤聑聒耢耨聓耢联耤聕耤聖耢耨聗耢聘耤聙耦聚","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 5 run return run title @a subtitle {"text": "聛耢聜耤聝聞耢耨聟耢聠耤聡耤聢耢耨聣耢聤耤聥聦聧耢耨聨耢聩耢聪耲聫","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 4 run return run title @a subtitle {"text": "聬耢聭耢聮耲聯耢耨聰耢聱耤聲耤聳聴耨聵耢聶耤職耤聸聹耨聺耢聻耢聼耲聽聾","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 3 run return run title @a subtitle {"text": "聿耢肀耤肁耲肂耢耨肃耤肄耤肅耤肆耲耨肇耤肈耤肉耬肊耢耨肋耤肌耤肍肎耷","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 2 run return run title @a subtitle {"text": "肏耢肐耢肑耲肒耢耨肓耷肔耤肕耤肖耢耨肗耤肘耤肙聦肚耢耨肛耢肜耢肝耲肞","font": "survisland:renders"}
+execute if score #compteur survisland.data matches 1 run return run title @a subtitle {"text": "肟耢肠耢股耲肢耢耨肣耢肤耤肥肦耢耨肧耢肨耤肩耷肪耢耨肫耢肬耤肭耼肮耤","font": "survisland:renders"}
+title @a subtitle {"text": "肯耢肰耢肱耲育耢耨肳耤肴耤肵耤肶耨肷耤肸耤肹耤肺耨肻耤肼耷肽耬肾","font": "survisland:renders"}
 
