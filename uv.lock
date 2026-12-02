@@ -1140,7 +1140,7 @@ wheels = [
 
 [[package]]
 name = "stewbeet"
-version = "3.18.2"
+version = "3.19.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beet" },
@@ -1154,9 +1154,9 @@ dependencies = [
     { name = "smithed" },
     { name = "stouputils" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/2a/6284f7991b22bde45ac0ddc9598674c5322c9406072a492f08f712a4ad6b/stewbeet-3.18.2.tar.gz", hash = "sha256:82000719ba4dd706e42c828290997fc747ef0b431311a2ed2f7ad1d82e2d6e81", size = 825780, upload-time = "2026-11-27T15:53:03.21Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/dc/145ae462e4679b217d6cde19e750ec12898d3b11e542039871d077b04cc3/stewbeet-3.19.0.tar.gz", hash = "sha256:a9edb0d7eb72ff23a172b69da070ce059d1d51ddf1efc26e124a27fd7cbace42", size = 836183, upload-time = "2026-11-30T17:40:05.546Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f4/d8/1174c7ead5d3c5246e98bc014e3dc450124cc12cf20f80b66736fe4f09e3/stewbeet-3.18.2-py3-none-any.whl", hash = "sha256:4166a826fa55ddd347c8a843eaa482b6bf831d04afdb0954fc6a1eb54ed1f1bf", size = 959058, upload-time = "2026-11-27T15:53:00.658Z" },
+    { url = "https://files.pythonhosted.org/packages/76/e4/962dcf255b99a9c31ee6522222beb848d9a852a7a711814857d9de711fe8/stewbeet-3.19.0-py3-none-any.whl", hash = "sha256:5ddb80e69e99769f9f713778813bcfff4219ab2a5eeb42e637ed79627945149c", size = 971732, upload-time = "2026-11-30T17:40:02.723Z" },
 ]
 
 [[package]]
@@ -1189,7 +1189,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "stewbeet", specifier = ">=3.18.2" }]
+requires-dist = [{ name = "stewbeet", specifier = ">=3.19.0" }]
 
 [[package]]
 name = "tokenstream"
