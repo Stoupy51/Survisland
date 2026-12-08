@@ -27,7 +27,7 @@
 		"firstperson_righthand": {"translation": [0,2.5,0]},
 		"firstperson_lefthand": {"translation": [0,2.5,0]},
 		"ground": {"translation": [0,3,0]},
-		"gui": {"rotation": [25,-135,0],"scale": [0.9,0.9,0.9]},
+		"gui": {"rotation": [25,-135,0],"translation": [0.0,2,0.0],"scale": [0.9,0.9,0.9]},
 		"head": {"translation": [0,11.5,0],"scale": [1.15,1.15,1.15]},
 		"fixed": {"rotation": [-90,0,0],"translation": [0,0,-7]}
 	}
