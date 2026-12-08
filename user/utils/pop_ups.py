@@ -1,11 +1,10 @@
 
-# ruff: noqa: E501
 # Imports
 from stewbeet import Advancement, JsonDict, Mem, set_json_encoder, write_function
 
 # Constants
 LABELS: list[str] = ["Confort", "Immunité", "Conseil", "Fermeture du serveur"]
-TIMES: list[str] = [f"dans {x} minutes" for x in range(5, 61, 5)] + ["maintenant"]
+TIMES: list[str] = [f"dans {x} minute" + ('s' if x > 1 else '') for x in (*range(1, 10),*range(10, 61, 5))] + ["maintenant"]
 
 # Generates pop-ups
 def main() -> None:

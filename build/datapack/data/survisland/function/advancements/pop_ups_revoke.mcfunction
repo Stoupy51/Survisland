@@ -4,7 +4,15 @@
 # @within	survisland:advancements/pop_ups 1s replace [ scheduled ]
 #
 
+advancement revoke @a only survisland:pop_ups/confort_dans_1_minute
+advancement revoke @a only survisland:pop_ups/confort_dans_2_minutes
+advancement revoke @a only survisland:pop_ups/confort_dans_3_minutes
+advancement revoke @a only survisland:pop_ups/confort_dans_4_minutes
 advancement revoke @a only survisland:pop_ups/confort_dans_5_minutes
+advancement revoke @a only survisland:pop_ups/confort_dans_6_minutes
+advancement revoke @a only survisland:pop_ups/confort_dans_7_minutes
+advancement revoke @a only survisland:pop_ups/confort_dans_8_minutes
+advancement revoke @a only survisland:pop_ups/confort_dans_9_minutes
 advancement revoke @a only survisland:pop_ups/confort_dans_10_minutes
 advancement revoke @a only survisland:pop_ups/confort_dans_15_minutes
 advancement revoke @a only survisland:pop_ups/confort_dans_20_minutes
@@ -17,7 +25,15 @@ advancement revoke @a only survisland:pop_ups/confort_dans_50_minutes
 advancement revoke @a only survisland:pop_ups/confort_dans_55_minutes
 advancement revoke @a only survisland:pop_ups/confort_dans_60_minutes
 advancement revoke @a only survisland:pop_ups/confort_maintenant
+advancement revoke @a only survisland:pop_ups/immunite_dans_1_minute
+advancement revoke @a only survisland:pop_ups/immunite_dans_2_minutes
+advancement revoke @a only survisland:pop_ups/immunite_dans_3_minutes
+advancement revoke @a only survisland:pop_ups/immunite_dans_4_minutes
 advancement revoke @a only survisland:pop_ups/immunite_dans_5_minutes
+advancement revoke @a only survisland:pop_ups/immunite_dans_6_minutes
+advancement revoke @a only survisland:pop_ups/immunite_dans_7_minutes
+advancement revoke @a only survisland:pop_ups/immunite_dans_8_minutes
+advancement revoke @a only survisland:pop_ups/immunite_dans_9_minutes
 advancement revoke @a only survisland:pop_ups/immunite_dans_10_minutes
 advancement revoke @a only survisland:pop_ups/immunite_dans_15_minutes
 advancement revoke @a only survisland:pop_ups/immunite_dans_20_minutes
@@ -30,7 +46,15 @@ advancement revoke @a only survisland:pop_ups/immunite_dans_50_minutes
 advancement revoke @a only survisland:pop_ups/immunite_dans_55_minutes
 advancement revoke @a only survisland:pop_ups/immunite_dans_60_minutes
 advancement revoke @a only survisland:pop_ups/immunite_maintenant
+advancement revoke @a only survisland:pop_ups/conseil_dans_1_minute
+advancement revoke @a only survisland:pop_ups/conseil_dans_2_minutes
+advancement revoke @a only survisland:pop_ups/conseil_dans_3_minutes
+advancement revoke @a only survisland:pop_ups/conseil_dans_4_minutes
 advancement revoke @a only survisland:pop_ups/conseil_dans_5_minutes
+advancement revoke @a only survisland:pop_ups/conseil_dans_6_minutes
+advancement revoke @a only survisland:pop_ups/conseil_dans_7_minutes
+advancement revoke @a only survisland:pop_ups/conseil_dans_8_minutes
+advancement revoke @a only survisland:pop_ups/conseil_dans_9_minutes
 advancement revoke @a only survisland:pop_ups/conseil_dans_10_minutes
 advancement revoke @a only survisland:pop_ups/conseil_dans_15_minutes
 advancement revoke @a only survisland:pop_ups/conseil_dans_20_minutes
@@ -43,7 +67,15 @@ advancement revoke @a only survisland:pop_ups/conseil_dans_50_minutes
 advancement revoke @a only survisland:pop_ups/conseil_dans_55_minutes
 advancement revoke @a only survisland:pop_ups/conseil_dans_60_minutes
 advancement revoke @a only survisland:pop_ups/conseil_maintenant
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_1_minute
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_2_minutes
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_3_minutes
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_4_minutes
 advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_5_minutes
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_6_minutes
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_7_minutes
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_8_minutes
+advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_9_minutes
 advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_10_minutes
 advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_15_minutes
 advancement revoke @a only survisland:pop_ups/fermeture_du_serveur_dans_20_minutes
