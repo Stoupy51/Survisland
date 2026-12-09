@@ -20,6 +20,7 @@ execute if score #success survisland.data matches 0 store success score #success
 execute if score #success survisland.data matches 0 store success score #success survisland.data if data entity @s SelectedItem.components."minecraft:custom_data".survisland.coord_stick run function survisland:utils/coord_stick
 execute if score #success survisland.data matches 0 store success score #success survisland.data if data entity @s equipment.offhand.components."minecraft:custom_data".survisland.coord_stick run function survisland:utils/coord_stick
 execute if score #success survisland.data matches 0 store success score #success survisland.data if items entity @s weapon.mainhand *[custom_data~{survisland:{mirror_freeze:true}}] run function survisland:modes/pr_stoupy/mirror/toggle_freeze
+execute if score #success survisland.data matches 0 store success score #success survisland.data if data entity @s SelectedItem.components."minecraft:custom_data".survisland.awards_remote run function survisland:awards/remote
 
 # Reset score and tag
 scoreboard players reset @s survisland.right_click

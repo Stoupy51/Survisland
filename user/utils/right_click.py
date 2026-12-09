@@ -1,5 +1,4 @@
 
-# ruff: noqa: E501
 # Imports
 from stewbeet import Advancement, Item, JsonDict, Mem, set_json_encoder, write_function
 
@@ -32,6 +31,7 @@ execute if score #success {ns}.data matches 0 store success score #success {ns}.
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.coord_stick run function {ns}:utils/coord_stick
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s equipment.offhand.components."minecraft:custom_data".{ns}.coord_stick run function {ns}:utils/coord_stick
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{mirror_freeze:true}}}}] run function {ns}:modes/pr_stoupy/mirror/toggle_freeze
+execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.awards_remote run function {ns}:awards/remote
 
 # Reset score and tag
 scoreboard players reset @s {ns}.right_click
