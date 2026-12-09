@@ -1,6 +1,6 @@
 
 # Imports
-from stewbeet import Item, JsonDict
+from stewbeet import Item
 
 # Constants
 DISPLAYS: tuple[str, ...] = (
@@ -19,6 +19,21 @@ def main() -> None:
 		components={
 			"item_model": "minecraft:stick",
 			"enchantment_glint_override": True,
+		}
+	)
+
+	Item(
+		id="awards_remote",
+		base_item="minecraft:warped_fungus_on_a_stick",
+		manual_category="misc",
+		components={
+			"item_name": {"text": "Télécommande des awards", "color": "gold"},
+			"lore": [
+				{"text": "Clic droit : étape suivante", "color": "gray", "italic": False},
+				{"text": "Accroupi + clic droit : étape précédente", "color": "gray", "italic": False},
+				{"text": "Tous les hosts pilotent le même panneau", "color": "dark_gray", "italic": False},
+			],
+			"use_cooldown": {"seconds": 0.5},
 		}
 	)
 

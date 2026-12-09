@@ -1,0 +1,60 @@
+{
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:warped_fungus_on_a_stick",
+					"functions": [
+						{
+							"function": "minecraft:set_components",
+							"components": {
+								"minecraft:item_name": {
+									"text": "Télécommande des awards",
+									"color": "gold"
+								},
+								"minecraft:lore": [
+									{
+										"text": "Clic droit : étape suivante",
+										"color": "gray",
+										"italic": false
+									},
+									{
+										"text": "Accroupi + clic droit : étape précédente",
+										"color": "gray",
+										"italic": false
+									},
+									{
+										"text": "Tous les hosts pilotent le même panneau",
+										"color": "dark_gray",
+										"italic": false
+									},
+									[
+										"",
+										{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},
+										{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}
+									]
+								],
+								"minecraft:use_cooldown": {
+									"seconds": 0.5
+								},
+								"minecraft:item_model": "survisland:awards_remote",
+								"minecraft:custom_data": {
+									"survisland": {
+										"awards_remote": true
+									},
+									"smithed": {
+										"id": "survisland:awards_remote",
+										"origin": "survisland",
+										"ignore": {"functionality": true,"crafting": true}
+									}
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

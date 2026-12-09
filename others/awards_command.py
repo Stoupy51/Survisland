@@ -1,0 +1,210 @@
+""" Turns an awards Google Form CSV into one /data command a command block can run.
+
+Usage: python awards_command.py <answers.csv> [awards_config.json] > command.txt
+
+The config maps each answer to its Minecraft username for the skin ("players").
+It sets how many candidates an award keeps ("top"), and can fix an award's nominees and their order ("nominees").
+Rows are never sorted by votes: configured nominees keep their order, the others follow the form's numbering.
+Positions are in blocks from the panel's bottom middle, and must match the row builders of `function/awards/build/`.
+"""
+# Imports
+import csv
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from dataclasses import asdict, dataclass, is_dataclass, replace
+from pathlib import Path
+
+# Constants
+COMMAND_LIMIT: int = 32767
+""" Longest command a command block accepts. """
+NARROW: dict[str, int] = {
+	**dict.fromkeys("!.,:;|'i", 2), "l": 3, **dict.fromkeys(" tI[]", 4), **dict.fromkeys("fk<>\"()*{}", 5), **dict.fromkeys("@~", 7),
+}
+""" Advance in pixels of the default font's characters other than the usual 6. """
+HEAD: int = 13
+""" Pixels a player head takes in a label, with the space after it. """
+WRAP_MARGIN: int = 20
+""" Pixels taken off each wrap width: the width table is approximate, and a spare line costs less than an overlap. """
+USERNAME: re.Pattern[str] = re.compile(r"\w{3,16}", re.ASCII)
+""" A valid Minecraft username; any other answer gets no head nor mannequin, since one bad name voids the whole label. """
+SIDE_WIDTH: int = 126
+""" Widest label in pixels that fits left of the bars; any wider and labels go above them. """
+BLOCKS_PER_PX: float = 0.025 * 1.5
+""" Size of a pixel of the names and percentages, drawn at scale 1.5. """
+SIDE_BAR: float = 5.2
+ABOVE_BAR: float = 9.0
+""" Full bar lengths with names beside the bars, and with labels above them. """
+
+
+# Classes
+@dataclass(frozen=True)
+class Row:
+	""" One nominee of an award. """
+	name: str
+	mcs: list[str]
+	""" Usernames of the players it names, empty for a moment of the season. """
+	pct: int
+	share: float
+	""" Votes relative to the winner's, which sets the bar length. """
+	win: bool
+	y: float = 0.0
+	""" Height of the bar's bottom. """
+
+
+@dataclass(frozen=True)
+class Award:
+	title: str
+	desc: str
+	dlines: int
+	layout: str
+	""" "side" with names left of the bars, "above" with labels above them. """
+	x: float
+	""" Left edge of the bars, set so bars, labels and percentages are centered as a whole. """
+	top: float
+	""" Top of the highest row, where the header starts. """
+	rows: list[Row]
+
+
+# Functions
+def snbt(value: object) -> str:
+	""" SNBT for dataclasses and plain JSON-like data: floats get an f suffix, booleans become bytes.
+
+	>>> snbt({"a": [1.5, "x", True]})
+	'{a:[1.500f,"x",1b]}'
+	"""
+	if is_dataclass(value) and not isinstance(value, type):
+		return snbt(asdict(value))
+	if isinstance(value, dict):
+		return "{" + ",".join(f"{k}:{snbt(v)}" for k, v in value.items()) + "}"  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
+	if isinstance(value, list):
+		return "[" + ",".join(snbt(v) for v in value) + "]"  # pyright: ignore[reportUnknownVariableType]
+	if isinstance(value, bool):
+		return "1b" if value else "0b"
+	if isinstance(value, float):
+		return f"{value:.3f}f"
+	return json.dumps(value, ensure_ascii=False)
+
+
+def text_width(text: str, *, bold: bool = False) -> int:
+	""" Width in pixels of text in the default font, at scale 1.
+
+	>>> text_width("Mathox"), text_width("Il a dit"), text_width("Mathox", bold=True)
+	(33, 32, 39)
+	"""
+	return sum(NARROW.get(char, 6) + bold for char in text) - 1
+
+
+def line_count(text: str, line_width: int, *, bold: bool = False) -> int:
+	""" Lines a text display wrapping at line_width pixels shows the text on.
+
+	>>> line_count("un deux trois", 40), line_count("", 40)
+	(2, 1)
+	"""
+	lines, width = 1, -4
+	for word in text.split():
+		width += 4 + bold + text_width(word, bold=bold)
+		if width > line_width:
+			lines, width = lines + 1, text_width(word, bold=bold)
+	return lines
+
+
+def award(title: str, desc: str, rows: list[Row]) -> Award:
+	""" Lays an award out: each row gets its own height, and the whole is centered on the panel. """
+	labels: list[int] = [text_width(row.name, bold=row.win) + HEAD * len(row.mcs) for row in rows]
+	tails: list[float] = [0.18 + BLOCKS_PER_PX * text_width(f"{row.pct} %", bold=True) for row in rows]
+	dlines: int = line_count(desc, 360 - WRAP_MARGIN)
+	if max(labels) <= SIDE_WIDTH:
+		placed: list[Row] = [replace(row, y=0.5 + 0.62 * (len(rows) - 1 - index)) for index, row in enumerate(rows)]
+		right: float = max(max(SIDE_BAR * row.share, 0.02) + tail for row, tail in zip(rows, tails, strict=True))
+		left: float = -0.2 - BLOCKS_PER_PX * max(labels)
+		return Award(title, desc, dlines, "side", x=-(left + right) / 2, top=placed[0].y + 0.36, rows=placed)
+
+	heights: list[float] = [0.1 + 0.313 * (1 + line_count(row.name, 290 - WRAP_MARGIN - HEAD * len(row.mcs), bold=True)) for row in rows]
+	placed = []
+	y: float = 0.5
+	for row, height in reversed(list(zip(rows, heights, strict=True))):
+		placed.insert(0, replace(row, y=y))
+		y += height + 0.25
+	right = max(max(ABOVE_BAR * row.share, 0.02) + tail for row, tail in zip(rows, tails, strict=True))
+	return Award(title, desc, dlines, "above", x=-right / 2, top=placed[0].y + heights[0], rows=placed)
+
+
+def is_player_answer(answer: str, players: dict[str, str]) -> bool:
+	""" Whether an answer names a player (head and mannequin) rather than a moment of the season.
+
+	>>> is_player_answer("Martin (Ponk)", {}), is_player_answer("Jimmy joue son idol sur lui-même", {})
+	(True, False)
+	"""
+	return answer in players or len(answer) <= 20
+
+
+def award_rows(
+	votes: dict[str, float], numbers: dict[str, int], nominees: list[str], top: int, players: dict[str, str], unmapped: set[str],
+) -> list[Row]:
+	""" Rows of one award, in a fixed order that never depends on the votes; adds to unmapped the players with no valid username.
+
+	Args:
+		numbers: The form's number of each choice ("7 - Guill"), which orders the rows; unnumbered answers come last, alphabetically.
+	"""
+	most_voted: list[str] = sorted(votes, key=lambda name: -votes[name])[:top]
+	kept: list[str] = nominees or sorted(most_voted, key=lambda name: (numbers.get(name, len(votes) + 1000), name.casefold()))
+	total: float = sum(votes.values()) or 1
+	best: float = max((votes.get(name, 0) for name in kept), default=0) or 1
+	player_award: bool = all(is_player_answer(part.strip(), players) for name in kept for part in name.split("/"))
+	rows: list[Row] = []
+	for name in kept:
+		parts: list[str] = [part.strip() for part in name.split("/")] if player_award else []
+		unmapped |= {part for part in parts if not USERNAME.fullmatch(players.get(part, part))}
+		rows.append(Row(
+			name=" & ".join(parts) or name,
+			mcs=[players.get(part, part) for part in parts if part not in unmapped],
+			pct=round(100 * votes.get(name, 0) / total),
+			share=votes.get(name, 0) / best,
+			win=votes.get(name, 0) == best,
+		))
+	return rows
+
+
+def main(csv_path: str, config_path: str | None) -> None:
+	config: dict[str, object] = json.loads(Path(config_path).read_text(encoding="utf-8")) if config_path else {}
+	players: dict[str, str] = config.get("players", {})  # pyright: ignore[reportAssignmentType]
+	nominees: dict[str, list[str]] = config.get("nominees", {})  # pyright: ignore[reportAssignmentType]
+	top: int = config.get("top", 5)  # pyright: ignore[reportAssignmentType]
+
+	with open(csv_path, encoding="utf-8", newline="") as file:
+		rows: list[dict[str, str]] = list(csv.DictReader(file))
+	columns: list[str] = list(rows[0])
+	streamers: list[str] = [row[columns[1]] for row in rows]
+	counts: Counter[str] = Counter(streamers)
+	weight: dict[str, float] = {s: 1 / max(1, n / len(counts)) for s, n in counts.items()}
+
+	awards: list[Award] = []
+	unmapped: set[str] = set()
+	for question in columns[2:-2]:
+		votes: defaultdict[str, float] = defaultdict(float)
+		numbers: dict[str, int] = {}
+		for streamer, row in zip(streamers, rows, strict=True):
+			if answer := row[question].strip():
+				*number, name = answer.split(" - ", 1)
+				votes[name] += weight[streamer]
+				if number and number[0].isdigit():
+					numbers[name] = int(number[0])
+		header, *desc = [line.strip() for line in question.splitlines() if line.strip()]
+		title: str = header.split(" - ", 1)[1].strip()
+		awards.append(award(title, " ".join(desc), award_rows(votes, numbers, nominees.get(title, []), top, players, unmapped)))
+
+	command: str = f"data modify storage survisland:awards data set value {snbt({'awards': awards})}"
+	if len(command) > COMMAND_LIMIT:
+		sys.exit(f"The command is {len(command)} characters long, over the {COMMAND_LIMIT} a command block takes: lower 'top'.")
+	sys.stdout.reconfigure(encoding="utf-8")  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
+	print(command)
+	print(f"{len(command)} characters, {len(awards)} awards", file=sys.stderr)
+	if unmapped:
+		print(f"No skin for {', '.join(sorted(unmapped))}: map them to usernames under 'players'", file=sys.stderr)
+
+
+if __name__ == "__main__":
+	main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+

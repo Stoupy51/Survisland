@@ -2043,6 +2043,20 @@
 		},
 		"skip_gives": false
 	},
+	"awards_remote": {
+		"id": "awards_remote",
+		"base_item": "minecraft:warped_fungus_on_a_stick",
+		"manual_category": "misc",
+		"recipes": [],
+		"components": {
+			"item_name": {"text": "Télécommande des awards","color": "gold"},
+			"lore": [{"text": "Clic droit : étape suivante","color": "gray","italic": false},{"text": "Accroupi + clic droit : étape précédente","color": "gray","italic": false},{"text": "Tous les hosts pilotent le même panneau","color": "dark_gray","italic": false},["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"use_cooldown": {"seconds": 0.5},
+			"item_model": "survisland:awards_remote",
+			"custom_data": {"survisland": {"awards_remote": true},"smithed": {"id": "survisland:awards_remote","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
 	"temp_item": {
 		"id": "temp_item",
 		"base_item": "minecraft:recovery_compass",
