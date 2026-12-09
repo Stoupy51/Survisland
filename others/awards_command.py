@@ -15,6 +15,7 @@ import sys
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, is_dataclass, replace
 from pathlib import Path
+from typing import Any
 
 # Constants
 COMMAND_LIMIT: int = 32767
@@ -68,7 +69,7 @@ class Award:
 
 
 # Functions
-def snbt(value: object) -> str:
+def snbt(value: Any) -> str:
 	""" SNBT for dataclasses and plain JSON-like data: floats get an f suffix, booleans become bytes.
 
 	>>> snbt({"a": [1.5, "x", True]})
