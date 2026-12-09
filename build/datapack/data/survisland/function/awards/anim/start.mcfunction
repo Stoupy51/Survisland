@@ -1,10 +1,12 @@
 
 #> survisland:awards/anim/start
 #
+# @executed	as the player & at current position
+#
 # @within	survisland:awards/show
 #			survisland:awards/step/nominees
-#			survisland:awards/step/outro
 #			survisland:awards/step/reveal
+#			survisland:awards/step/outro
 #
 
 # Frame 1 comes 3 ticks later: an interpolation only plays on an entity the client already tracks, and 1 tick is too short for it.

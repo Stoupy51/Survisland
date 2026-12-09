@@ -1,8 +1,8 @@
 
 #> survisland:awards/anim/frame
 #
-# @within	survisland:awards/anim/frame 1t replace [ scheduled ]
-#			survisland:awards/anim/start 1t replace [ scheduled ]
+# @within	survisland:awards/anim/start 1t replace [ scheduled ]
+#			survisland:awards/anim/frame 1t replace [ scheduled ]
 #
 
 function survisland:awards/anim/tick

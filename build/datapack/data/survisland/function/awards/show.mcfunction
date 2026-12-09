@@ -1,6 +1,8 @@
 
 #> survisland:awards/show
 #
+# @executed	as the player & at current position
+#
 # @within	string in survisland:awards/show {i:0}
 #			survisland:awards/show_current with storage survisland:awards temp.at
 #

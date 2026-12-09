@@ -1,10 +1,10 @@
 
 #> survisland:awards/fx/unfold
 #
-# @executed	as @e[tag=survisland.awards.unfold]
+# @executed	as @e[tag=survisland.awards.backdrop]
 #
-# @within	survisland:awards/anim/nominee {a:0,d:6}
-#			survisland:awards/anim/title {a:1,d:8} [ as @e[tag=survisland.awards.backdrop] ]
+# @within	survisland:awards/anim/title {a:1,d:8} [ as @e[tag=survisland.awards.backdrop] ]
+#			survisland:awards/anim/nominee {a:0,d:6}
 #
 # @args		a (int)
 #			d (int)

@@ -13,7 +13,6 @@ scoreboard players operation #w survisland.awards.v /= #1000 survisland.awards.v
 execute if score #w survisland.awards.v matches ..19 run scoreboard players set #w survisland.awards.v 20
 scoreboard players operation #w survisland.awards.v += @s survisland.awards.ofs
 execute store result entity @s transformation.translation[0] float 0.001 run scoreboard players get #w survisland.awards.v
-
 scoreboard players operation #p survisland.awards.v = @s survisland.awards.pct
 scoreboard players operation #p survisland.awards.v *= #e survisland.awards.v
 scoreboard players operation #p survisland.awards.v /= #1000 survisland.awards.v

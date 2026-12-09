@@ -1,6 +1,8 @@
 
 #> survisland:awards/build/row_above
 #
+# @executed	as the player & at current position
+#
 # @within	survisland:awards/build/row with storage survisland:awards temp.R
 #
 # @args		name (unknown)
@@ -9,7 +11,6 @@
 #			color (unknown)
 #
 
-# A sentence sits above its bar: 9 blocks from x; the 72 spaces (9 blocks at scale 1.25) left-align it on the bar start
 $data modify storage survisland:awards temp.R.text append value {text:"$(name)",color:"white"}
 data modify storage survisland:awards temp.R.text append value "\n"
 data modify storage survisland:awards temp.R.text append value "                                                                        "

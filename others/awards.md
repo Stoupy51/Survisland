@@ -36,7 +36,7 @@ Chaque clic droit avec la télécommande passe à l'étape suivante :
 1. Titre et description de l'award.
 2. Les nominés, barres vides.
 3. La révélation : les barres se remplissent, le gagnant s'illumine et son mannequin apparaît.
-4. L'award suivant.
+4. L'award suivant, ou une carte « Fin » après le dernier, qui ne bouge plus au clic suivant.
 
 Accroupi + clic droit revient d'une étape, affichée directement sans animation. Toutes les télécommandes pilotent le même panneau, les hosts peuvent donc alterner. Un clic pendant une animation est ignoré.
 

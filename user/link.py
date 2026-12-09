@@ -3,11 +3,12 @@
 from pathlib import Path
 
 from beet import EntityTypeTag, ResourcePack
-from stewbeet import Context, Item, Mem, official_lib_used, set_json_encoder
+from stewbeet import Context, official_lib_used, set_json_encoder
 from stewbeet.dependencies import OFFICIAL_LIBS
 
 from user.database.idols import generate_pendent_system
 from user.modes.all_together import main as generate_all_together
+from user.modes.awards import main as generate_awards
 from user.modes.pr_stoupy import main as generate_pr_stoupy
 from user.utils.cushion_placement import main as generate_cushion_placement
 from user.utils.dyeable_items import main as generate_dyeable_items
@@ -21,16 +22,15 @@ from user.utils.scheduled_functions import main as generate_scheduled_functions
 from user.utils.url import main as generate_url
 
 # Constants
-SHADER_OVERLAYS: dict[str, tuple[list[int], list[int]]] = {
-	"shaders_26_3": ([93, 0], [100, 1]),
-	"shaders_26_4": ([100, 2], [1000, 0]),
+SHADER_OVERLAYS: dict[str, tuple[tuple[int, int], tuple[int, int]]] = {
+	"shaders_26_3": ((93, 0), (100, 1)),
+	"shaders_26_4": ((100, 2), (1000, 0)),
 }
 """ Folder of merge/overlays to the first and last resource pack format [major, minor] it applies to. The base pack's shaders are the 26.2 ones. """
 
 
 # Main function is run just before making finalyzing the build process (zip, headers, lang, ...)
 def beet_default(ctx: Context) -> None:
-	ns: str = ctx.project_id
 	generate_scheduled_functions()
 	generate_right_click()
 	generate_dyeable_items()
@@ -44,11 +44,12 @@ def beet_default(ctx: Context) -> None:
 	generate_player_head()
 	generate_all_together()
 	generate_pr_stoupy()
+	generate_awards()
 
 	for name, (min_format, max_format) in SHADER_OVERLAYS.items():
 		ctx.assets.overlays[name] = ResourcePack(path=Path("merge/overlays") / name, min_format=min_format, max_format=max_format)
 
-	# Vendored in libs/datapack with its sleep messages fixed for 26.2, where "interpret" no longer parses JSON strings
+	# Vendored in libs/datapack with its sleep messages fixed for 26.2, where "interpret" does not parse JSON strings
 	del OFFICIAL_LIBS["smithed.actionbar"]
 
 	# Force enable a all modules from Bookshelf (https://docs.mcbookshelf.dev/en/latest/modules/dump.html)

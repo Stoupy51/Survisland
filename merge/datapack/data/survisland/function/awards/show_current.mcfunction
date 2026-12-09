@@ -1,3 +1,0 @@
-
-execute store result storage survisland:awards temp.at.i int 1 run scoreboard players get #award survisland.awards.v
-function survisland:awards/show with storage survisland:awards temp.at

@@ -1,8 +1,8 @@
 
 #> survisland:awards/build/mannequin_loop
 #
-# @within	survisland:awards/build/mannequin_loop
-#			survisland:awards/build/mannequins_of
+# @within	survisland:awards/build/mannequins_of
+#			survisland:awards/build/mannequin_loop
 #
 
 execute unless data storage survisland:awards temp.heads[0] run return 0

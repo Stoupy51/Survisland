@@ -1,8 +1,10 @@
 
 #> survisland:awards/build/rows
 #
-# @within	survisland:awards/build/rows
-#			survisland:awards/step/nominees
+# @executed	as the player & at current position
+#
+# @within	survisland:awards/step/nominees
+#			survisland:awards/build/rows
 #
 
 execute if score #r survisland.awards.v >= #k survisland.awards.v run return 0

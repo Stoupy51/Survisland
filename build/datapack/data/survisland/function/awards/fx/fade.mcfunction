@@ -1,11 +1,20 @@
 
 #> survisland:awards/fx/fade
 #
-# @executed	as @e[tag=survisland.awards.unfold]
+# @executed	as @e[tag=survisland.awards.title]
 #
-# @within	survisland:awards/anim/nominee {o:127b,d:3,a:0,by:420}
+# @within	survisland:awards/anim/title {o:127b,d:3,a:1,by:-84} [ as @e[tag=survisland.awards.title] ]
+#			survisland:awards/anim/title {o:-128b,d:0,a:1,by:0} [ as @e[tag=survisland.awards.title] ]
+#			survisland:awards/anim/title {o:-1b,d:5,a:1,by:-36} [ as @e[tag=survisland.awards.title] ]
+#			survisland:awards/anim/title {o:127b,d:3,a:1,by:56} [ as @e[tag=survisland.awards.desc] ]
+#			survisland:awards/anim/title {o:-128b,d:0,a:1,by:0} [ as @e[tag=survisland.awards.desc] ]
+#			survisland:awards/anim/title {o:-1b,d:5,a:1,by:24} [ as @e[tag=survisland.awards.desc] ]
+#			survisland:awards/anim/nominee {o:127b,d:3,a:0,by:420}
 #			survisland:awards/anim/nominee {o:-128b,d:0,a:0,by:0}
 #			survisland:awards/anim/nominee {o:-1b,d:4,a:0,by:180}
+#			survisland:awards/anim/reveal {o:127b,d:3,a:0,by:0} [ as @e[tag=survisland.awards.pct] ]
+#			survisland:awards/anim/reveal {o:-128b,d:0,a:0,by:0} [ as @e[tag=survisland.awards.pct] ]
+#			survisland:awards/anim/winner {o:-106b,d:8,a:0,by:0} [ as @e[tag=...] ]
 #			survisland:awards/anim/outro {o:-128b,d:3,a:0,by:-350} [ as @e[tag=survisland.awards.name] ]
 #			survisland:awards/anim/outro {o:-128b,d:3,a:0,by:350} [ as @e[tag=survisland.awards.pct] ]
 #			survisland:awards/anim/outro {o:127b,d:0,a:0,by:0} [ as @e[tag=survisland.awards.name] ]
@@ -18,15 +27,6 @@
 #			survisland:awards/anim/outro {o:127b,d:0,a:1,by:0} [ as @e[tag=survisland.awards.desc] ]
 #			survisland:awards/anim/outro {o:4b,d:3,a:1,by:60} [ as @e[tag=survisland.awards.title] ]
 #			survisland:awards/anim/outro {o:4b,d:3,a:1,by:60} [ as @e[tag=survisland.awards.desc] ]
-#			survisland:awards/anim/reveal {o:127b,d:3,a:0,by:0} [ as @e[tag=survisland.awards.pct] ]
-#			survisland:awards/anim/reveal {o:-128b,d:0,a:0,by:0} [ as @e[tag=survisland.awards.pct] ]
-#			survisland:awards/anim/title {o:127b,d:3,a:1,by:-84} [ as @e[tag=survisland.awards.title] ]
-#			survisland:awards/anim/title {o:-128b,d:0,a:1,by:0} [ as @e[tag=survisland.awards.title] ]
-#			survisland:awards/anim/title {o:-1b,d:5,a:1,by:-36} [ as @e[tag=survisland.awards.title] ]
-#			survisland:awards/anim/title {o:127b,d:3,a:1,by:56} [ as @e[tag=survisland.awards.desc] ]
-#			survisland:awards/anim/title {o:-128b,d:0,a:1,by:0} [ as @e[tag=survisland.awards.desc] ]
-#			survisland:awards/anim/title {o:-1b,d:5,a:1,by:24} [ as @e[tag=survisland.awards.desc] ]
-#			survisland:awards/anim/winner {o:-106b,d:8,a:0,by:0} [ as @e[tag=...] ]
 #
 # @args		by (int)
 #			a (int)

@@ -1,6 +1,8 @@
 
 #> survisland:awards/build/head
 #
+# @executed	as the player & at current position
+#
 # @within	survisland:awards/build/heads with storage survisland:awards temp.h
 #
 # @args		mc (unknown)

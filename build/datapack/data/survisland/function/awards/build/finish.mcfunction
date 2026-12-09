@@ -1,6 +1,8 @@
 
 #> survisland:awards/build/finish
 #
+# @executed	as the player & at current position
+#
 # @within	survisland:awards/build/header
 #			survisland:awards/build/row
 #			survisland:awards/fx/shine

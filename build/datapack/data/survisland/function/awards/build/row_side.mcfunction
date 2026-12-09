@@ -1,6 +1,8 @@
 
 #> survisland:awards/build/row_side
 #
+# @executed	as the player & at current position
+#
 # @within	survisland:awards/build/row with storage survisland:awards temp.R
 #
 # @args		name (unknown)
@@ -9,7 +11,6 @@
 #			color (unknown)
 #
 
-# Bar from x, 5.2 long; the name block is 32 spaces (4.8 blocks at scale 1.5), so right-aligned names end 0.2 before the bar
 $data modify storage survisland:awards temp.R.text append value {text:"$(name)",color:"white"}
 data modify storage survisland:awards temp.R.text append value "\n"
 data modify storage survisland:awards temp.R.text append value "                                "

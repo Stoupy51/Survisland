@@ -1,8 +1,10 @@
 
 #> survisland:awards/setup
 #
-# @within	survisland:awards/place/panel
-#			survisland:awards/show
+# @executed	as the player & at current position
+#
+# @within	survisland:awards/show
+#			survisland:awards/place/panel
 #
 
 # Objectives, constants, bar colors and the ease-out curve of the reveal

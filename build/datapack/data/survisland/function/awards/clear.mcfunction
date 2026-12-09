@@ -1,8 +1,10 @@
 
 #> survisland:awards/clear
 #
-# @within	survisland:awards/anim/outro_end
-#			survisland:awards/show
+# @executed	as the player & at current position
+#
+# @within	survisland:awards/show
+#			survisland:awards/anim/outro_end
 #
 
 kill @e[tag=survisland.awards.ui]

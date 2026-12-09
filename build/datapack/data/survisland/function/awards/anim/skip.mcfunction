@@ -1,8 +1,10 @@
 
 #> survisland:awards/anim/skip
 #
-# @within	survisland:awards/anim/skip
-#			survisland:awards/prev
+# @executed	as the player & at current position
+#
+# @within	survisland:awards/prev
+#			survisland:awards/anim/skip
 #
 
 # Plays the running animation to its end within this tick, with no interpolation left for the client to play

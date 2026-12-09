@@ -1,6 +1,8 @@
 
 #> survisland:awards/build/header
 #
+# @executed	as the player & at current position
+#
 # @within	survisland:awards/show with storage survisland:awards temp.L
 #
 # @args		title (string)

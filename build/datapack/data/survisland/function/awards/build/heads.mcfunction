@@ -1,8 +1,10 @@
 
 #> survisland:awards/build/heads
 #
-# @within	survisland:awards/build/heads
-#			survisland:awards/build/row
+# @executed	as the player & at current position
+#
+# @within	survisland:awards/build/row
+#			survisland:awards/build/heads
 #
 
 # Prepends one skin head per player of the row to its label
