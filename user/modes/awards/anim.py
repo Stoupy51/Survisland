@@ -5,32 +5,14 @@ Every timeline counts frames in #t from 1 and ends by setting #anim to 0, which 
 # Imports
 from stewbeet import Mem, write_function
 
-# Constants
-EASE: list[int] = [0, 97, 187, 271, 349, 421, 488, 549, 606, 657, 704, 746, 784, 818, 848, 875, 898, 919, 936, 951, 963, 973, 981, 987, 992, 995, 998, 999, 1000, 1000, 1000]
-""" Ease-out curve of the reveal in thousandths, one value per growth frame. """
-BOUNCE: list[float] = [0.35, 0.65, 0.9, 1.08, 1.04, 1.0]
-""" Scale of the winner's mannequins on the frames right after it pops, overshooting before it settles. """
-
 
 # Functions
-def at(frame: int | str, command: str) -> str:
-	""" A timeline line running command (from its first execute subcommand on) on the given frames. """
-	return f"execute if score #t {Mem.ctx.project_id}.awards.v matches {frame} {command}"
-
-
-def on(frame: int | str, role: str, command: str) -> str:
-	""" A timeline line running command as every entity of the given role. """
-	return at(frame, f"as @e[tag={Mem.ctx.project_id}.awards.{role}] run {command}")
-
-
-def fade(opacity: int, ticks: int, axis: int, by: int) -> str:
-	""" Call to fx/fade: text opacity to a signed byte while sliding by thousandths of a block along an axis. """
-	return f"function {Mem.ctx.project_id}:awards/fx/fade {{o:{opacity}b,d:{ticks},a:{axis},by:{by}}}"
-
-
 def main() -> None:
 	generate_loop()
-	generate_timelines()
+	generate_title()
+	generate_nominees()
+	generate_reveal()
+	generate_outro()
 	generate_effects()
 
 
@@ -63,25 +45,30 @@ execute as @e[tag={ns}.awards.ui,type=!mannequin] run data merge entity @s {{int
 """)
 
 
-def generate_timelines() -> None:
+def generate_title() -> None:
 	ns: str = Mem.ctx.project_id
 	t: str = f"{ns}.awards"
 	v: str = f"{t}.v"
-	stop: str = f"run scoreboard players set #anim {v} 0"
 
-	write_function(f"{ns}:awards/anim/title", "\n".join((
-		"# The backdrop and the frame open, the title drops in while it fades in, the divider grows from the middle, then the description rises in",
-		on(1, "backdrop", f"function {ns}:awards/fx/unfold {{a:1,d:8}}"),
-		on(1, "frame", "data merge entity @s {start_interpolation:0,interpolation_duration:10,transformation:{translation:[-6.6f,0f,0f],scale:[13f,0.025f,0.01f]}}"),
-		on(8, "title", fade(127, 3, 1, -84)),
-		on(11, "title", fade(-128, 0, 1, 0)),
-		on(12, "title", fade(-1, 5, 1, -36)),
-		on(10, "divider", "data merge entity @s {start_interpolation:0,interpolation_duration:12,transformation:{translation:[-3.5f,0f,0f],scale:[7f,0.03f,0.01f]}}"),
-		on(13, "desc", fade(127, 3, 1, 56)),
-		on(16, "desc", fade(-128, 0, 1, 0)),
-		on(17, "desc", fade(-1, 5, 1, 24)),
-		at("24..", stop),
-	)))
+	write_function(f"{ns}:awards/anim/title", f"""
+# The backdrop and the frame open, the title drops in while it fades in, the divider grows from the middle, then the description rises in
+execute if score #t {v} matches 1 as @e[tag={t}.backdrop] run function {ns}:awards/fx/unfold {{a:1,d:8}}
+execute if score #t {v} matches 1 as @e[tag={t}.frame] run data merge entity @s {{start_interpolation:0,interpolation_duration:10,transformation:{{translation:[-6.6f,0f,0f],scale:[13f,0.025f,0.01f]}}}}
+execute if score #t {v} matches 8 as @e[tag={t}.title] run function {ns}:awards/fx/fade {{o:127b,d:3,a:1,by:-84}}
+execute if score #t {v} matches 11 as @e[tag={t}.title] run function {ns}:awards/fx/fade {{o:-128b,d:0,a:1,by:0}}
+execute if score #t {v} matches 12 as @e[tag={t}.title] run function {ns}:awards/fx/fade {{o:-1b,d:5,a:1,by:-36}}
+execute if score #t {v} matches 10 as @e[tag={t}.divider] run data merge entity @s {{start_interpolation:0,interpolation_duration:12,transformation:{{translation:[-3.5f,0f,0f],scale:[7f,0.03f,0.01f]}}}}
+execute if score #t {v} matches 13 as @e[tag={t}.desc] run function {ns}:awards/fx/fade {{o:127b,d:3,a:1,by:56}}
+execute if score #t {v} matches 16 as @e[tag={t}.desc] run function {ns}:awards/fx/fade {{o:-128b,d:0,a:1,by:0}}
+execute if score #t {v} matches 17 as @e[tag={t}.desc] run function {ns}:awards/fx/fade {{o:-1b,d:5,a:1,by:24}}
+execute if score #t {v} matches 24.. run scoreboard players set #anim {v} 0
+""")
+
+
+def generate_nominees() -> None:
+	ns: str = Mem.ctx.project_id
+	t: str = f"{ns}.awards"
+	v: str = f"{t}.v"
 
 	write_function(f"{ns}:awards/anim/nominees", f"""
 # Row r starts at frame 1 + 4r, top row first: its rail grows from the left while its name fades in
@@ -89,7 +76,7 @@ execute as @e[tag={t}.unfold] run function {ns}:awards/anim/nominee
 scoreboard players operation #end {v} = #k {v}
 scoreboard players operation #end {v} *= #4 {v}
 scoreboard players add #end {v} 4
-execute if score #t {v} > #end {v} {stop}
+execute if score #t {v} > #end {v} run scoreboard players set #anim {v} 0
 """)
 	write_function(f"{ns}:awards/anim/nominee", f"""
 # Frame of the row's own animation, from 0: the rail grows while the name slides in from the left
@@ -98,27 +85,38 @@ scoreboard players operation #d {v} *= #-4 {v}
 scoreboard players operation #d {v} += #t {v}
 scoreboard players remove #d {v} 1
 execute if score #d {v} matches 0 if entity @s[tag={t}.rail] run return run function {ns}:awards/fx/unfold {{a:0,d:6}}
-execute if score #d {v} matches 0 run return run {fade(127, 3, 0, 420)}
-execute if score #d {v} matches 3 if entity @s[tag={t}.name] run return run {fade(-128, 0, 0, 0)}
-execute if score #d {v} matches 4 if entity @s[tag={t}.name] run {fade(-1, 4, 0, 180)}
+execute if score #d {v} matches 0 run return run function {ns}:awards/fx/fade {{o:127b,d:3,a:0,by:420}}
+execute if score #d {v} matches 3 if entity @s[tag={t}.name] run return run function {ns}:awards/fx/fade {{o:-128b,d:0,a:0,by:0}}
+execute if score #d {v} matches 4 if entity @s[tag={t}.name] run function {ns}:awards/fx/fade {{o:-1b,d:4,a:0,by:180}}
 """)
 
-	write_function(f"{ns}:awards/anim/reveal", "\n".join((
-		"# The percentages fade in on frames 1 to 4, frames 5 to 34 grow every bar along the ease-out curve while its percentage counts up,",
-		"# frame 35 crowns the winner. The fade comes first since each growth frame restarts the label's interpolation.",
-		on(1, "pct", fade(127, 3, 0, 0)),
-		on(4, "pct", fade(-128, 0, 0, 0)),
-		f"scoreboard players operation #g {v} = #t {v}",
-		f"execute store result storage {ns}:awards temp.at.t int 1 run scoreboard players remove #g {v} 4",
-		f"execute if score #g {v} matches 1..30 run function {ns}:awards/anim/grow with storage {ns}:awards temp.at",
-		at(35, f"run function {ns}:awards/anim/winner"),
-		on(37, "shine", f"function {ns}:awards/fx/shine_sweep"),
-		on(44, "shine", "data merge entity @s {background:16777215,start_interpolation:0,interpolation_duration:3}"),
-		at(48, f"run kill @e[tag={t}.shine]"),
-		*(on(36 + i, "mannequin", f"attribute @s minecraft:scale base set {scale}") for i, scale in enumerate(BOUNCE)),
-		at(40, f"as @e[tag={t}.mannequin] at @s run particle minecraft:end_rod ~ ~1.2 ~ 0.35 0.7 0.35 0.02 12 force"),
-		at("49..", stop),
-	)))
+
+def generate_reveal() -> None:
+	ns: str = Mem.ctx.project_id
+	t: str = f"{ns}.awards"
+	v: str = f"{t}.v"
+
+	write_function(f"{ns}:awards/anim/reveal", f"""
+# The percentages fade in on frames 1 to 4, frames 5 to 34 grow every bar along the ease-out curve while its percentage counts up,
+# frame 35 crowns the winner. The fade comes first since each growth frame restarts the label's interpolation.
+execute if score #t {v} matches 1 as @e[tag={t}.pct] run function {ns}:awards/fx/fade {{o:127b,d:3,a:0,by:0}}
+execute if score #t {v} matches 4 as @e[tag={t}.pct] run function {ns}:awards/fx/fade {{o:-128b,d:0,a:0,by:0}}
+scoreboard players operation #g {v} = #t {v}
+execute store result storage {ns}:awards temp.at.t int 1 run scoreboard players remove #g {v} 4
+execute if score #g {v} matches 1..30 run function {ns}:awards/anim/grow with storage {ns}:awards temp.at
+execute if score #t {v} matches 35 run function {ns}:awards/anim/winner
+execute if score #t {v} matches 37 as @e[tag={t}.shine] run function {ns}:awards/fx/shine_sweep
+execute if score #t {v} matches 44 as @e[tag={t}.shine] run data merge entity @s {{background:16777215,start_interpolation:0,interpolation_duration:3}}
+execute if score #t {v} matches 48 run kill @e[tag={t}.shine]
+execute if score #t {v} matches 36 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 0.35
+execute if score #t {v} matches 37 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 0.65
+execute if score #t {v} matches 38 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 0.9
+execute if score #t {v} matches 39 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 1.08
+execute if score #t {v} matches 40 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 1.04
+execute if score #t {v} matches 41 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 1.0
+execute if score #t {v} matches 40 as @e[tag={t}.mannequin] at @s run particle minecraft:end_rod ~ ~1.2 ~ 0.35 0.7 0.35 0.02 12 force
+execute if score #t {v} matches 49.. run scoreboard players set #anim {v} 0
+""")
 	write_function(f"{ns}:awards/anim/grow", f"""
 $execute store result score #e {v} run data get storage {ns}:awards ease[$(t)]
 execute as @e[tag={t}.bar] run function {ns}:awards/fx/bar
@@ -131,36 +129,42 @@ execute as @e[tag={t}.bar,tag={t}.win] at @s run function {ns}:awards/fx/shine
 execute as @e[tag={t}.name,tag={t}.win] run data modify entity @s text.extra[-3].color set value "#FFD24A"
 execute as @e[tag={t}.name,tag={t}.win] run data modify entity @s text.extra[-3].bold set value 1b
 execute as @e[tag={t}.pct,tag={t}.win] run data modify entity @s text.extra[0].color set value "#FFD24A"
-execute as @e[tag={t}.name,tag=!{t}.win] run {fade(-106, 8, 0, 0)}
-execute as @e[tag={t}.pct,tag=!{t}.win] run {fade(-106, 8, 0, 0)}
+execute as @e[tag={t}.name,tag=!{t}.win] run function {ns}:awards/fx/fade {{o:-106b,d:8,a:0,by:0}}
+execute as @e[tag={t}.pct,tag=!{t}.win] run function {ns}:awards/fx/fade {{o:-106b,d:8,a:0,by:0}}
 execute if entity @n[type=marker,tag={t}.podium] run function {ns}:awards/build/mannequins
 """)
 
-	write_function(f"{ns}:awards/anim/outro", "\n".join((
-		"# A cascade: the names slide back left and the percentages right as they fade, clear of the bars retracting between them,",
-		"# then the backdrop folds and the mannequins shrink away",
-		at(1, f"as @e[tag={t}.ui,type=block_display,tag=!{t}.divider,tag=!{t}.frame] run function {ns}:awards/fx/retract"),
-		on(1, "name", fade(-128, 3, 0, -350)),
-		on(1, "pct", fade(-128, 3, 0, 350)),
-		on(4, "name", fade(127, 0, 0, 0)),
-		on(4, "pct", fade(127, 0, 0, 0)),
-		on(5, "name", fade(4, 3, 0, -150)),
-		on(5, "pct", fade(4, 3, 0, 150)),
-		on(3, "title", fade(-128, 3, 1, 150)),
-		on(3, "desc", fade(-128, 3, 1, 150)),
-		on(6, "title", fade(127, 0, 1, 0)),
-		on(6, "desc", fade(127, 0, 1, 0)),
-		on(7, "title", fade(4, 3, 1, 60)),
-		on(7, "desc", fade(4, 3, 1, 60)),
-		on(3, "divider", f"function {ns}:awards/fx/retract"),
-		on(5, "frame", f"function {ns}:awards/fx/retract"),
-		on(9, "backdrop", "data merge entity @s {transformation:{scale:[104f,0f,1f]},start_interpolation:0,interpolation_duration:6}"),
-		on(1, "mannequin", "attribute @s minecraft:scale base set 0.7"),
-		on(2, "mannequin", "attribute @s minecraft:scale base set 0.35"),
-		at(3, f"at @e[tag={t}.mannequin] run particle minecraft:poof ~ ~0.4 ~ 0.25 0.3 0.25 0.02 20 force"),
-		at(3, f"run kill @e[tag={t}.mannequin]"),
-		at(16, f"run function {ns}:awards/anim/outro_end"),
-	)))
+
+def generate_outro() -> None:
+	ns: str = Mem.ctx.project_id
+	t: str = f"{ns}.awards"
+	v: str = f"{t}.v"
+
+	write_function(f"{ns}:awards/anim/outro", f"""
+# A cascade: the names slide back left and the percentages right as they fade, clear of the bars retracting between them,
+# then the backdrop folds and the mannequins shrink away
+execute if score #t {v} matches 1 as @e[tag={t}.ui,type=block_display,tag=!{t}.divider,tag=!{t}.frame] run function {ns}:awards/fx/retract
+execute if score #t {v} matches 1 as @e[tag={t}.name] run function {ns}:awards/fx/fade {{o:-128b,d:3,a:0,by:-350}}
+execute if score #t {v} matches 1 as @e[tag={t}.pct] run function {ns}:awards/fx/fade {{o:-128b,d:3,a:0,by:350}}
+execute if score #t {v} matches 4 as @e[tag={t}.name] run function {ns}:awards/fx/fade {{o:127b,d:0,a:0,by:0}}
+execute if score #t {v} matches 4 as @e[tag={t}.pct] run function {ns}:awards/fx/fade {{o:127b,d:0,a:0,by:0}}
+execute if score #t {v} matches 5 as @e[tag={t}.name] run function {ns}:awards/fx/fade {{o:4b,d:3,a:0,by:-150}}
+execute if score #t {v} matches 5 as @e[tag={t}.pct] run function {ns}:awards/fx/fade {{o:4b,d:3,a:0,by:150}}
+execute if score #t {v} matches 3 as @e[tag={t}.title] run function {ns}:awards/fx/fade {{o:-128b,d:3,a:1,by:150}}
+execute if score #t {v} matches 3 as @e[tag={t}.desc] run function {ns}:awards/fx/fade {{o:-128b,d:3,a:1,by:150}}
+execute if score #t {v} matches 6 as @e[tag={t}.title] run function {ns}:awards/fx/fade {{o:127b,d:0,a:1,by:0}}
+execute if score #t {v} matches 6 as @e[tag={t}.desc] run function {ns}:awards/fx/fade {{o:127b,d:0,a:1,by:0}}
+execute if score #t {v} matches 7 as @e[tag={t}.title] run function {ns}:awards/fx/fade {{o:4b,d:3,a:1,by:60}}
+execute if score #t {v} matches 7 as @e[tag={t}.desc] run function {ns}:awards/fx/fade {{o:4b,d:3,a:1,by:60}}
+execute if score #t {v} matches 3 as @e[tag={t}.divider] run function {ns}:awards/fx/retract
+execute if score #t {v} matches 5 as @e[tag={t}.frame] run function {ns}:awards/fx/retract
+execute if score #t {v} matches 9 as @e[tag={t}.backdrop] run data merge entity @s {{transformation:{{scale:[104f,0f,1f]}},start_interpolation:0,interpolation_duration:6}}
+execute if score #t {v} matches 1 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 0.7
+execute if score #t {v} matches 2 as @e[tag={t}.mannequin] run attribute @s minecraft:scale base set 0.35
+execute if score #t {v} matches 3 at @e[tag={t}.mannequin] run particle minecraft:poof ~ ~0.4 ~ 0.25 0.3 0.25 0.02 20 force
+execute if score #t {v} matches 3 run kill @e[tag={t}.mannequin]
+execute if score #t {v} matches 16 run function {ns}:awards/anim/outro_end
+""")
 	write_function(f"{ns}:awards/anim/outro_end", f"""
 function {ns}:awards/clear
 scoreboard players add #award {v} 1
@@ -172,10 +176,6 @@ def generate_effects() -> None:
 	ns: str = Mem.ctx.project_id
 	t: str = f"{ns}.awards"
 	v: str = f"{t}.v"
-	bar_width: str = f"""scoreboard players operation #w {v} = @s {t}.wmax
-scoreboard players operation #w {v} *= #e {v}
-scoreboard players operation #w {v} /= #1000 {v}
-execute if score #w {v} matches ..19 run scoreboard players set #w {v} 20"""
 
 	write_function(f"{ns}:awards/fx/fade", f"""
 # Brings the text opacity of @s to $(o) while moving it $(by) thousandths of a block along axis $(a), over $(d) ticks.
@@ -201,14 +201,20 @@ data merge entity @s {{start_interpolation:0,interpolation_duration:6}}
 """)
 	write_function(f"{ns}:awards/fx/bar", f"""
 # Width = full width x ease, never under 0.02 block so a 0 % still shows a sliver
-{bar_width}
+scoreboard players operation #w {v} = @s {t}.wmax
+scoreboard players operation #w {v} *= #e {v}
+scoreboard players operation #w {v} /= #1000 {v}
+execute if score #w {v} matches ..19 run scoreboard players set #w {v} 20
 execute store result entity @s transformation.scale[0] float 0.001 run scoreboard players get #w {v}
 # 3 ticks rather than 1: the client starts a blend on its own tick, which drifts against the server's, so two updates can land in one client tick
 data merge entity @s {{start_interpolation:0,interpolation_duration:3}}
 """)
 	write_function(f"{ns}:awards/fx/pct", f"""
 # Follows the end of its bar and counts up to its percentage on the same curve
-{bar_width}
+scoreboard players operation #w {v} = @s {t}.wmax
+scoreboard players operation #w {v} *= #e {v}
+scoreboard players operation #w {v} /= #1000 {v}
+execute if score #w {v} matches ..19 run scoreboard players set #w {v} 20
 scoreboard players operation #w {v} += @s {t}.ofs
 execute store result entity @s transformation.translation[0] float 0.001 run scoreboard players get #w {v}
 scoreboard players operation #p {v} = @s {t}.pct

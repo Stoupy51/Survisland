@@ -18,6 +18,12 @@ from . import anim, build
 # Constants
 BAR_COLORS: list[str] = ["light_blue_concrete", "lime_concrete", "orange_concrete", "magenta_concrete", "cyan_concrete", "pink_concrete", "purple_concrete", "red_concrete", "blue_concrete", "green_concrete"]
 """ Bar block of each row, by row index. """
+OBJECTIVES: list[str] = ["v", "row", "pct", "sy", "wmax", "ofs"]
+""" Suffixes of the scoreboards, v holding the ceremony's state on fake players and the others per entity values. """
+CONSTANTS: list[int] = [4, -4, -550, 1000]
+""" Numbers the functions multiply or divide by, each kept on the fake player #<number>. """
+EASE: list[int] = [0, 97, 187, 271, 349, 421, 488, 549, 606, 657, 704, 746, 784, 818, 848, 875, 898, 919, 936, 951, 963, 973, 981, 987, 992, 995, 998, 999, 1000, 1000, 1000]
+""" Ease-out curve of the reveal in thousandths, one value per growth frame. """
 END_CARD: str = '{title:"Fin",desc:"",dlines:3,top:3.34f}'
 """ The award shown past the last one, as tall as an award with a three line description. """
 
@@ -35,14 +41,17 @@ def generate_setup() -> None:
 	ns: str = Mem.ctx.project_id
 	t: str = f"{ns}.awards"
 	v: str = f"{t}.v"
+	objectives: str = "\n".join(f"scoreboard objectives add {t}.{name} dummy" for name in OBJECTIVES)
+	constants: str = "\n".join(f"scoreboard players set #{n} {v} {n}" for n in CONSTANTS)
 	colors: str = ",".join(f'"{color}"' for color in BAR_COLORS)
+	ease: str = ",".join(str(value) for value in EASE)
 
 	write_function(f"{ns}:awards/setup", f"""
 # Objectives, constants, bar colors and the ease-out curve of the reveal
-{"\n".join(f"scoreboard objectives add {t}.{name} dummy" for name in ("v", "row", "pct", "sy", "wmax", "ofs"))}
-{"\n".join(f"scoreboard players set #{n} {v} {n}" for n in (4, -4, -550, 1000))}
+{objectives}
+{constants}
 data modify storage {ns}:awards temp.colors set value [{colors}]
-data modify storage {ns}:awards ease set value [{",".join(map(str, anim.EASE))}]
+data modify storage {ns}:awards ease set value [{ease}]
 execute unless score #award {v} matches 0.. run scoreboard players set #award {v} 0
 """)
 	write_function(f"{ns}:awards/clear", f"""
@@ -126,7 +135,7 @@ function {ns}:awards/anim/start
 """)
 	write_function(f"{ns}:awards/back/rows", f"""
 # Removes the nominees, their bars and the mannequins, and keeps the title card
-kill @e[tag={t}.ui,{",".join(f"tag=!{t}.{role}" for role in ("backdrop", "title", "desc", "divider", "frame"))}]
+kill @e[tag={t}.ui,tag=!{t}.backdrop,tag=!{t}.title,tag=!{t}.desc,tag=!{t}.divider,tag=!{t}.frame]
 """)
 
 

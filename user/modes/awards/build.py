@@ -12,7 +12,7 @@ from stewbeet import Mem, write_function
 # Classes
 @dataclass(frozen=True)
 class RowLayout:
-	""" Where a row's label sits against its bar. A name block of spaces sets where the label's text starts. """
+	""" Where a row's label sits against its bar. """
 	name: str
 	""" The award's layout field in storage: names left of the bars, or longer labels above them. """
 	spaces: int
@@ -34,20 +34,6 @@ LAYOUTS: list[RowLayout] = [
 
 
 # Functions
-def transformation(translation: str, scale: str) -> str:
-	return f"transformation:{{translation:[{translation}],left_rotation:[0f,0f,0f,1f],scale:[{scale}],right_rotation:[0f,0f,0f,1f]}}"
-
-
-def tags(*roles: str) -> str:
-	return "Tags:[" + ",".join(f'"{Mem.ctx.project_id}.awards.{role}"' for role in roles) + "]"
-
-
-def from_anchor(position: str) -> str:
-	""" Prefix running a summon at a position relative to the anchor, in its local coordinates. """
-	anchor: str = f"@n[type=marker,tag={Mem.ctx.project_id}.awards.anchor]"
-	return f"execute at {anchor} rotated as {anchor} positioned {position} run summon"
-
-
 def main() -> None:
 	generate_header()
 	generate_rows()
@@ -59,10 +45,10 @@ def generate_header() -> None:
 	t: str = f"{ns}.awards"
 	v: str = f"{t}.v"
 	award: str = f"storage {ns}:awards temp.award"
-	gold_line: str = 'block_state:{Name:"yellow_concrete"},brightness:{sky:15,block:15}'
+	anchor: str = f"@n[type=marker,tag={t}.anchor]"
 
 	write_function(f"{ns}:awards/build/finish", f"""
-execute as @e[tag={t}.new] run data modify entity @s Rotation set from entity @n[type=marker,tag={t}.anchor] Rotation
+execute as @e[tag={t}.new] run data modify entity @s Rotation set from entity {anchor} Rotation
 tag @e[tag={t}.new] remove {t}.new
 """)
 	write_function(f"{ns}:awards/build/layout", f"""
@@ -85,13 +71,13 @@ execute store result storage {ns}:awards temp.L.ytop float 0.001 run scoreboard 
 	write_function(f"{ns}:awards/build/header", f"""
 # Backdrop, title, gold divider and description, hidden until the title animation opens them
 # The backdrop is a space's background: 5 px wide starting 2 px left of the entity, 10 px tall, at 0.025 block per px
-{from_anchor("^ ^0.15 ^-0.06")} text_display ~ ~ ~ {{{tags("ui", "new", "backdrop")},text:" ",background:-401600496,{transformation("-1.4f,0f,0f", "104f,0f,1f")}}}
+execute at {anchor} rotated as {anchor} positioned ^ ^0.15 ^-0.06 run summon text_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.backdrop"],text:" ",background:-401600496,transformation:{{translation:[-1.4f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[104f,0f,1f],right_rotation:[0f,0f,0f,1f]}}}}
 $scoreboard players set @e[tag={t}.new,tag={t}.backdrop] {t}.sy $(bsy)
-${from_anchor("^ ^$(ytitle) ^0.02")} text_display ~ ~ ~ {{{tags("ui", "new", "title")},text:{{text:"$(title)",color:"#FFD24A",bold:true}},background:0,shadow:1b,line_width:400,{transformation("0f,0.12f,0f", "2.6f,2.6f,2.6f")},text_opacity:4b}}
-${from_anchor("^ ^$(ydiv) ^0.01")} block_display ~ ~ ~ {{{tags("ui", "new", "divider")},{gold_line},{transformation("0f,0f,0f", "0f,0.03f,0.01f")}}}
-${from_anchor("^ ^$(ydesc) ^0.02")} text_display ~ ~ ~ {{{tags("ui", "new", "desc")},text:{{text:"$(desc)",color:"#C9CDD6"}},background:0,shadow:1b,line_width:360,{transformation("0f,-0.08f,0f", "1f,1f,1f")},text_opacity:4b}}
-{from_anchor("^ ^0.15 ^-0.04")} block_display ~ ~ ~ {{{tags("ui", "new", "frame")},{gold_line},{transformation("-0.1f,0f,0f", "0f,0.025f,0.01f")}}}
-${from_anchor("^ ^$(ytop) ^-0.04")} block_display ~ ~ ~ {{{tags("ui", "new", "frame")},{gold_line},{transformation("-0.1f,-0.025f,0f", "0f,0.025f,0.01f")}}}
+$execute at {anchor} rotated as {anchor} positioned ^ ^$(ytitle) ^0.02 run summon text_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.title"],text:{{text:"$(title)",color:"#FFD24A",bold:true}},background:0,shadow:1b,line_width:400,transformation:{{translation:[0f,0.12f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.6f,2.6f,2.6f],right_rotation:[0f,0f,0f,1f]}},text_opacity:4b}}
+$execute at {anchor} rotated as {anchor} positioned ^ ^$(ydiv) ^0.01 run summon block_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.divider"],block_state:{{Name:"yellow_concrete"}},brightness:{{sky:15,block:15}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0f,0.03f,0.01f],right_rotation:[0f,0f,0f,1f]}}}}
+$execute at {anchor} rotated as {anchor} positioned ^ ^$(ydesc) ^0.02 run summon text_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.desc"],text:{{text:"$(desc)",color:"#C9CDD6"}},background:0,shadow:1b,line_width:360,transformation:{{translation:[0f,-0.08f,0f],left_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f],right_rotation:[0f,0f,0f,1f]}},text_opacity:4b}}
+execute at {anchor} rotated as {anchor} positioned ^ ^0.15 ^-0.04 run summon block_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.frame"],block_state:{{Name:"yellow_concrete"}},brightness:{{sky:15,block:15}},transformation:{{translation:[-0.1f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0f,0.025f,0.01f],right_rotation:[0f,0f,0f,1f]}}}}
+$execute at {anchor} rotated as {anchor} positioned ^ ^$(ytop) ^-0.04 run summon block_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.frame"],block_state:{{Name:"yellow_concrete"}},brightness:{{sky:15,block:15}},transformation:{{translation:[-0.1f,-0.025f,0f],left_rotation:[0f,0f,0f,1f],scale:[0f,0.025f,0.01f],right_rotation:[0f,0f,0f,1f]}}}}
 function {ns}:awards/build/finish
 """)
 
@@ -101,6 +87,7 @@ def generate_rows() -> None:
 	t: str = f"{ns}.awards"
 	v: str = f"{t}.v"
 	temp: str = f"storage {ns}:awards temp"
+	anchor: str = f"@n[type=marker,tag={t}.anchor]"
 
 	write_function(f"{ns}:awards/build/rows", f"""
 execute if score #r {v} >= #k {v} run return 0
@@ -138,18 +125,20 @@ function {ns}:awards/build/heads
 $data modify {temp}.R.text append value {{object:"player",player:{{name:"$(mc)"}}}}
 data modify {temp}.R.text append value " "
 """)
+
 	for layout in LAYOUTS:
-		at_row: str = from_anchor("^$(x) ^$(y) ^")
+		spaces: str = " " * layout.spaces
+		rail_length: int = layout.bar_length + 80
 		write_function(f"{ns}:awards/build/row_{layout.name}", f"""
 $data modify {temp}.R.text append value {{text:"$(name)",color:"white"}}
 data modify {temp}.R.text append value "\\n"
-data modify {temp}.R.text append value "{" " * layout.spaces}"
-${at_row} block_display ~ ~ ~ {{{tags("ui", "new", "unfold", "rail")},block_state:{{Name:"gray_concrete"}},brightness:{{sky:9,block:9}},{transformation("-0.04f,-0.03f,-0.03f", "0f,0.42f,0.02f")}}}
-${at_row} block_display ~ ~ ~ {{{tags("ui", "new", "bar")},block_state:{{Name:"$(color)"}},brightness:{{sky:15,block:15}},{transformation("0f,0f,0f", "0f,0.36f,0.03f")}}}
-${at_row} text_display ~ ~ ~ {{{tags("ui", "new", "unfold", "name")},alignment:"{layout.alignment}",background:0,shadow:1b,line_width:{layout.line_width},text:"",{transformation(layout.translation, f"{layout.scale},{layout.scale},{layout.scale}")},text_opacity:4b}}
-${at_row} text_display ~ ~ ~ {{{tags("ui", "new", "pct")},alignment:"left",background:0,shadow:1b,text:["",{{text:"0 %",bold:true}},"\\n","          "],{transformation("0.93f,-0.364f,0.04f", "1.5f,1.5f,1.5f")},text_opacity:4b}}
+data modify {temp}.R.text append value "{spaces}"
+$execute at {anchor} rotated as {anchor} positioned ^$(x) ^$(y) ^ run summon block_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.unfold","{t}.rail"],block_state:{{Name:"gray_concrete"}},brightness:{{sky:9,block:9}},transformation:{{translation:[-0.04f,-0.03f,-0.03f],left_rotation:[0f,0f,0f,1f],scale:[0f,0.42f,0.02f],right_rotation:[0f,0f,0f,1f]}}}}
+$execute at {anchor} rotated as {anchor} positioned ^$(x) ^$(y) ^ run summon block_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.bar"],block_state:{{Name:"$(color)"}},brightness:{{sky:15,block:15}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0f,0.36f,0.03f],right_rotation:[0f,0f,0f,1f]}}}}
+$execute at {anchor} rotated as {anchor} positioned ^$(x) ^$(y) ^ run summon text_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.unfold","{t}.name"],alignment:"{layout.alignment}",background:0,shadow:1b,line_width:{layout.line_width},text:"",transformation:{{translation:[{layout.translation}],left_rotation:[0f,0f,0f,1f],scale:[{layout.scale},{layout.scale},{layout.scale}],right_rotation:[0f,0f,0f,1f]}},text_opacity:4b}}
+$execute at {anchor} rotated as {anchor} positioned ^$(x) ^$(y) ^ run summon text_display ~ ~ ~ {{Tags:["{t}.ui","{t}.new","{t}.pct"],alignment:"left",background:0,shadow:1b,text:["",{{text:"0 %",bold:true}},"\\n","          "],transformation:{{translation:[0.93f,-0.364f,0.04f],left_rotation:[0f,0f,0f,1f],scale:[1.5f,1.5f,1.5f],right_rotation:[0f,0f,0f,1f]}},text_opacity:4b}}
 data modify entity @n[tag={t}.new,tag={t}.name] text set from {temp}.R.text
-scoreboard players set @e[tag={t}.new,tag={t}.rail] {t}.sy {layout.bar_length + 80}
+scoreboard players set @e[tag={t}.new,tag={t}.rail] {t}.sy {rail_length}
 scoreboard players set @e[tag={t}.new,tag={t}.pct] {t}.ofs 930
 execute store result score @e[tag={t}.new,tag=!{t}.rail,tag=!{t}.name] {t}.wmax run data get {temp}.R.share {layout.bar_length}
 """)
@@ -187,7 +176,7 @@ scoreboard players add #u {v} 1100
 function {ns}:awards/build/mannequin_loop
 """)
 	write_function(f"{ns}:awards/build/mannequin", f"""
-$execute at {podium} rotated as {podium} positioned ^$(u) ^ ^ run summon mannequin ~ ~ ~ {{{tags("ui", "mannequin", "newm")},profile:{{name:"$(mc)"}},hide_description:1b,immovable:1b,Invulnerable:1b,attributes:[{{id:"minecraft:scale",base:0.0625d}}]}}
+$execute at {podium} rotated as {podium} positioned ^$(u) ^ ^ run summon mannequin ~ ~ ~ {{Tags:["{t}.ui","{t}.mannequin","{t}.newm"],profile:{{name:"$(mc)"}},hide_description:1b,immovable:1b,Invulnerable:1b,attributes:[{{id:"minecraft:scale",base:0.0625d}}]}}
 execute as {new} run data modify entity @s Rotation set from entity {podium} Rotation
 execute at {new} run particle minecraft:poof ~ ~0.8 ~ 0.3 0.5 0.3 0.03 35 force
 execute at {new} run particle minecraft:totem_of_undying ~ ~1 ~ 0.2 0.4 0.2 0.45 45 force
