@@ -83,6 +83,8 @@ $dialog show @s {type:"minecraft:multi_action",title:{text:"Awards",color:"gold"
 advancement revoke @s only {ns}:awards_goto
 execute store result {temp}.goto.i int 1 run scoreboard players remove @s {t}.goto 1
 scoreboard players reset @s {t}.goto
+# Only a host carrying a remote drives the panel, whoever set the score
+execute unless items entity @s container.* {remote} unless items entity @s weapon.offhand {remote} run return fail
 function {ns}:awards/show with {temp}.goto
 """)
 

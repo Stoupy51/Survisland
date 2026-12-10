@@ -1,7 +1,7 @@
 
 #> survisland:awards/build/mannequin_loop
 #
-# @within	survisland:awards/build/mannequins_of
+# @within	survisland:awards/build/mannequins
 #			survisland:awards/build/mannequin_loop
 #
 

@@ -153,13 +153,9 @@ def generate_mannequins() -> None:
 	new: str = f"@e[tag={t}.newm]"
 
 	write_function(f"{ns}:awards/build/mannequins", f"""
-# One mannequin per player of the first winning row, 1.1 block apart and centered on the podium
-execute store result {temp}.at.r int 1 run scoreboard players get @n[tag={t}.name,tag={t}.win] {t}.row
-function {ns}:awards/build/mannequins_of with {temp}.at
-""")
-	write_function(f"{ns}:awards/build/mannequins_of", f"""
+# One mannequin per player of every winning row, all of them on a tie, 1.1 block apart and centered on the podium
 data modify {temp}.heads set value []
-$data modify {temp}.heads set from {temp}.award.rows[$(r)].mcs
+data modify {temp}.heads append from {temp}.award.rows[{{win:1b}}].mcs[]
 execute store result score #n {v} run data get {temp}.heads
 scoreboard players operation #u {v} = #n {v}
 scoreboard players remove #u {v} 1
