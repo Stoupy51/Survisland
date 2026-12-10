@@ -174,6 +174,8 @@ git push --force-with-lease origin main
 | `beet.yml`                   | La configuration du build et la liste des modules             | Pour un module        |
 | `build/`                     | Le résultat du build                                          | Jamais, il est généré |
 
+La cérémonie des awards en jeu (préparer les votes, installer le panneau, le piloter) est expliquée dans [others/awards.md](others/awards.md).
+
 # En cas de problème
 - **Le build affiche une erreur.** Lisez les dernières lignes : elles citent presque toujours le fichier et la ligne en cause. Les oublis les plus fréquents sont une virgule, une parenthèse ou un guillemet.
 - **L'item a une texture noire et violette.** Le nom de l'image ne correspond pas à l'`id` de l'item, ou le resource pack n'a pas été rechargé (`F3 + T`).
