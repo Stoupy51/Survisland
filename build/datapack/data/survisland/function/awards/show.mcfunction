@@ -5,6 +5,7 @@
 #
 # @within	string in survisland:awards/show {i:0}
 #			survisland:awards/show_current with storage survisland:awards temp.at
+#			survisland:awards/menu/goto with storage survisland:awards temp.goto
 #
 # @args		i (int)
 #

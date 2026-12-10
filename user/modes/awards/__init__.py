@@ -13,7 +13,7 @@ build.py construit le panneau en entités d'affichage cachées, anim.py les anim
 # Imports
 from stewbeet import Mem, write_function
 
-from . import anim, build
+from . import anim, build, menu
 
 # Constants
 BAR_COLORS: list[str] = ["light_blue_concrete", "lime_concrete", "orange_concrete", "magenta_concrete", "cyan_concrete", "pink_concrete", "purple_concrete", "red_concrete", "blue_concrete", "green_concrete"]
@@ -35,6 +35,7 @@ def main() -> None:
 	generate_places()
 	build.main()
 	anim.main()
+	menu.main()
 
 
 def generate_setup() -> None:
@@ -56,6 +57,7 @@ execute unless score #award {v} matches 0.. run scoreboard players set #award {v
 """)
 	write_function(f"{ns}:awards/clear", f"""
 kill @e[tag={t}.ui]
+scoreboard players set #close {v} 0
 scoreboard players set #anim {v} 0
 scoreboard players set #step {v} 0
 """)
@@ -74,7 +76,7 @@ function {ns}:awards/next
 	write_function(f"{ns}:awards/next", f"""
 # The host's single button: title, then nominees, then the reveal, then the next award
 execute if score #anim {v} matches 1.. run return fail
-execute if score #step {v} matches 4 run return fail
+execute if score #step {v} matches 4 run return run function {ns}:awards/step/close
 execute unless score #step {v} matches 1.. run return run function {ns}:awards/show_current
 execute if score #step {v} matches 1 run return run function {ns}:awards/step/nominees
 execute if score #step {v} matches 2 run return run function {ns}:awards/step/reveal
@@ -128,6 +130,12 @@ function {ns}:awards/anim/start
 scoreboard players set #step {v} 3
 scoreboard players set #anim {v} 3
 function {ns}:awards/anim/start
+""")
+	write_function(f"{ns}:awards/step/close", f"""
+# The end card folds away on the second click, so one stray click never empties the panel
+execute if score #close {v} matches 0 run title @s actionbar {{text:"Clic droit encore une fois pour fermer le panneau",color:"gold"}}
+execute if score #close {v} matches 0 run return run scoreboard players set #close {v} 1
+function {ns}:awards/step/outro
 """)
 	write_function(f"{ns}:awards/step/outro", f"""
 scoreboard players set #anim {v} 4

@@ -11,10 +11,11 @@ Les résultats du formulaire s'affichent sur un panneau dans le monde : titre, n
    "players": {"Guill": "TheGuill84", "Martin (Ponk)": "MartinPonk"}
    ```
    Le script liste à la fin les noms sans pseudo valide : ils s'affichent sans tête ni mannequin.
-3. Génère la commande :
+3. Génère la commande (le script lit `awards_config.json` à côté de lui, un autre fichier se passe en second argument) :
    ```
-   python others/awards_command.py "<réponses.csv>" others/awards_config.json > command.txt
+   python others/awards_command.py "<réponses.csv>" > command.txt
    ```
+   Si le formulaire demande quel streamer chaque votant a suivi, les votes sont pondérés pour que chaque communauté pèse autant. Sans cette question, chaque vote compte pour un.
 4. En jeu, colle le contenu de `command.txt` dans un command block et active-le une fois.
 
 Options de `awards_config.json` :
@@ -36,9 +37,11 @@ Chaque clic droit avec la télécommande passe à l'étape suivante :
 1. Titre et description de l'award.
 2. Les nominés, barres vides.
 3. La révélation : les barres se remplissent, le gagnant s'illumine et son mannequin apparaît.
-4. L'award suivant, ou une carte « Fin » après le dernier, qui ne bouge plus au clic suivant.
+4. L'award suivant, ou une carte « Fin » après le dernier. Sur la carte « Fin », deux clics droits referment le panneau en douceur.
 
 Accroupi + clic droit revient d'une étape, affichée directement sans animation. Toutes les télécommandes pilotent le même panneau, les hosts peuvent donc alterner. Un clic pendant une animation est ignoré.
+
+Jeter la télécommande (touche Q) la remet en main et ouvre un menu des awards sur trois colonnes : le survol d'un bouton montre la description et les nominés, le clic affiche cet award depuis son titre.
 
 Sans télécommande, `/function survisland:awards/next` et `/function survisland:awards/prev` font la même chose. `/function survisland:awards/show {i:3}` saute au 4e award, `/function survisland:awards/clear` vide le panneau.
 

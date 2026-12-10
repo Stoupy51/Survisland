@@ -31,6 +31,7 @@ def main() -> None:
 			"lore": [
 				{"text": "Clic droit : étape suivante", "color": "gray", "italic": False},
 				{"text": "Accroupi + clic droit : étape précédente", "color": "gray", "italic": False},
+				{"text": "Jeter : choisir un award", "color": "gray", "italic": False},
 				{"text": "Tous les hosts pilotent le même panneau", "color": "dark_gray", "italic": False},
 			],
 			"use_cooldown": {"seconds": 0.5},

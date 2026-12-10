@@ -5,6 +5,7 @@
 #
 # @within	survisland:awards/show
 #			survisland:awards/place/panel
+#			survisland:awards/menu/open
 #
 
 # Objectives, constants, bar colors and the ease-out curve of the reveal

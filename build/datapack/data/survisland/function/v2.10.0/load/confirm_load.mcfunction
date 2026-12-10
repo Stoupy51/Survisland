@@ -42,3 +42,7 @@ data modify storage survisland:main SurvislandError set value [{"text":"[Survisl
 data modify storage survisland:main SurvislandHelp set value [{"text":"[","color":"dark_aqua"},{"text":"SurvislandHelp","color":"aqua"},{"text":"]","color":"dark_aqua"}]
 data modify storage survisland:main Survisland set value [{"text":"[","color":"dark_aqua"},{"text":"Survisland","color":"aqua"},{"text":"]","color":"dark_aqua"}]
 
+# Awards remote: dropping it opens the menu, whose buttons set the trigger to the award's index + 1
+scoreboard objectives add survisland.awards.drop minecraft.dropped:minecraft.warped_fungus_on_a_stick
+scoreboard objectives add survisland.awards.goto trigger
+

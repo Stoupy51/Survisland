@@ -176,7 +176,7 @@ scoreboard players add #u {v} 1100
 function {ns}:awards/build/mannequin_loop
 """)
 	write_function(f"{ns}:awards/build/mannequin", f"""
-$execute at {podium} rotated as {podium} positioned ^$(u) ^ ^ run summon mannequin ~ ~ ~ {{Tags:["{t}.ui","{t}.mannequin","{t}.newm"],profile:{{name:"$(mc)"}},hide_description:1b,immovable:1b,Invulnerable:1b,attributes:[{{id:"minecraft:scale",base:0.0625d}}]}}
+$execute at {podium} rotated as {podium} positioned ^$(u) ^ ^ run summon mannequin ~ ~ ~ {{Tags:["{t}.ui","{t}.mannequin","{t}.newm"],profile:{{name:"$(mc)"}},hide_description:1b,immovable:1b,Invulnerable:1b,NoGravity:1b,attributes:[{{id:"minecraft:scale",base:0.0625d}}]}}
 execute as {new} run data modify entity @s Rotation set from entity {podium} Rotation
 execute at {new} run particle minecraft:poof ~ ~0.8 ~ 0.3 0.5 0.3 0.03 35 force
 execute at {new} run particle minecraft:totem_of_undying ~ ~1 ~ 0.2 0.4 0.2 0.45 45 force

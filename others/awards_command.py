@@ -1,10 +1,13 @@
 """ Turns an awards Google Form CSV into one /data command a command block can run.
 
-Usage: python awards_command.py <answers.csv> [awards_config.json] > command.txt
+Usage: python awards_command.py <answers.csv> [config.json] > command.txt
 
-The config maps each answer to its Minecraft username for the skin ("players").
+The config, awards_config.json next to this script by default, maps each answer to its Minecraft username for the skin ("players").
 It sets how many candidates an award keeps ("top"), and can fix an award's nominees and their order ("nominees").
 Rows are never sorted by votes: configured nominees keep their order, the others follow the form's numbering.
+Awards are the numbered questions ("3 - Best Prémerge").
+When the form asks which streamer each voter followed, votes are weighted so that every community weighs the same.
+Without that question, every vote counts as one.
 Positions are in blocks from the panel's bottom middle, and must match the row builders of `function/awards/build/`.
 """
 # Imports
@@ -30,6 +33,8 @@ WRAP_MARGIN: int = 20
 """ Pixels taken off each wrap width: the width table is approximate, and a spare line costs less than an overlap. """
 USERNAME: re.Pattern[str] = re.compile(r"\w{3,16}", re.ASCII)
 """ A valid Minecraft username; any other answer gets no head nor mannequin, since one bad name voids the whole label. """
+QUESTION: re.Pattern[str] = re.compile(r"\d+ - ")
+""" Start of an award question's header, which the form numbers. """
 SIDE_WIDTH: int = 126
 """ Widest label in pixels that fits left of the bars; any wider and labels go above them. """
 BLOCKS_PER_PX: float = 0.025 * 1.5
@@ -168,8 +173,8 @@ def award_rows(
 	return rows
 
 
-def main(csv_path: str, config_path: str | None) -> None:
-	config: dict[str, object] = json.loads(Path(config_path).read_text(encoding="utf-8")) if config_path else {}
+def main(csv_path: str, config_path: Path) -> None:
+	config: dict[str, object] = json.loads(config_path.read_text(encoding="utf-8"))
 	players: dict[str, str] = config.get("players", {})  # pyright: ignore[reportAssignmentType]
 	nominees: dict[str, list[str]] = config.get("nominees", {})  # pyright: ignore[reportAssignmentType]
 	top: int = config.get("top", 5)  # pyright: ignore[reportAssignmentType]
@@ -177,13 +182,14 @@ def main(csv_path: str, config_path: str | None) -> None:
 	with open(csv_path, encoding="utf-8", newline="") as file:
 		rows: list[dict[str, str]] = list(csv.DictReader(file))
 	columns: list[str] = list(rows[0])
-	streamers: list[str] = [row[columns[1]] for row in rows]
+	streamer_column: str | None = next((column for column in columns if "streamer" in column.casefold()), None)
+	streamers: list[str] = [row[streamer_column] if streamer_column else "" for row in rows]
 	counts: Counter[str] = Counter(streamers)
 	weight: dict[str, float] = {s: 1 / max(1, n / len(counts)) for s, n in counts.items()}
 
 	awards: list[Award] = []
 	unmapped: set[str] = set()
-	for question in columns[2:-2]:
+	for question in [column for column in columns if QUESTION.match(column)]:
 		votes: defaultdict[str, float] = defaultdict(float)
 		numbers: dict[str, int] = {}
 		for streamer, row in zip(streamers, rows, strict=True):
@@ -207,5 +213,5 @@ def main(csv_path: str, config_path: str | None) -> None:
 
 
 if __name__ == "__main__":
-	main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+	main(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name("awards_config.json"))
 

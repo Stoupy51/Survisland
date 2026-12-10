@@ -166,6 +166,8 @@ execute if score #t {v} matches 3 run kill @e[tag={t}.mannequin]
 execute if score #t {v} matches 16 run function {ns}:awards/anim/outro_end
 """)
 	write_function(f"{ns}:awards/anim/outro_end", f"""
+# The end card's outro closes the panel, any other one moves on to the next award
+execute if score #step {v} matches 4 run return run function {ns}:awards/clear
 function {ns}:awards/clear
 scoreboard players add #award {v} 1
 function {ns}:awards/show_current

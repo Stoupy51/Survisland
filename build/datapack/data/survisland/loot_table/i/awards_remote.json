@@ -26,6 +26,11 @@
 										"italic": false
 									},
 									{
+										"text": "Jeter : choisir un award",
+										"color": "gray",
+										"italic": false
+									},
+									{
 										"text": "Tous les hosts pilotent le même panneau",
 										"color": "dark_gray",
 										"italic": false
