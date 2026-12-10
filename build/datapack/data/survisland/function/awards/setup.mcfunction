@@ -8,13 +8,15 @@
 #			survisland:awards/menu/open
 #
 
-# Objectives, constants, bar colors and the ease-out curve of the reveal
+# Objectives, constants, bar colors, the ease-out curve of the reveal, and the team that outlines the winners' mannequins in gold
 scoreboard objectives add survisland.awards.v dummy
 scoreboard objectives add survisland.awards.row dummy
 scoreboard objectives add survisland.awards.pct dummy
 scoreboard objectives add survisland.awards.sy dummy
 scoreboard objectives add survisland.awards.wmax dummy
 scoreboard objectives add survisland.awards.ofs dummy
+team add survisland.awards.gold
+team modify survisland.awards.gold color gold
 scoreboard players set #4 survisland.awards.v 4
 scoreboard players set #-4 survisland.awards.v -4
 scoreboard players set #-550 survisland.awards.v -550

@@ -3,8 +3,8 @@
 Usage: python awards_command.py <answers.csv> [config.json] > command.txt
 
 The config, awards_config.json next to this script by default, maps each answer to its Minecraft username for the skin ("players").
-It sets how many candidates an award keeps ("top"), and can fix an award's nominees and their order ("nominees").
-Rows are never sorted by votes: configured nominees keep their order, the others follow the form's numbering.
+It sets how many nominees an award keeps at most ("top").
+Rows are never sorted by votes: they follow the form's numbering.
 Awards are the numbered questions ("3 - Best Prémerge").
 When the form asks which streamer each voter followed, votes are weighted so that every community weighs the same.
 Without that question, every vote counts as one.
@@ -35,6 +35,10 @@ USERNAME: re.Pattern[str] = re.compile(r"\w{3,16}", re.ASCII)
 """ A valid Minecraft username; any other answer gets no head nor mannequin, since one bad name voids the whole label. """
 QUESTION: re.Pattern[str] = re.compile(r"\d+ - ")
 """ Start of an award question's header, which the form numbers. """
+STREAMER_SHARE: float = 0.05
+""" Share of an award's weighted votes that nominates a candidate when voters followed streamers. """
+MIN_VOTERS: int = 2
+""" Voters that nominate a candidate without streamers, since a single vote is only an honourable mention. """
 SIDE_WIDTH: int = 126
 """ Widest label in pixels that fits left of the bars; any wider and labels go above them. """
 BLOCKS_PER_PX: float = 0.025 * 1.5
@@ -147,15 +151,17 @@ def is_player_answer(answer: str, players: dict[str, str]) -> bool:
 
 
 def award_rows(
-	votes: dict[str, float], numbers: dict[str, int], nominees: list[str], top: int, players: dict[str, str], unmapped: set[str],
+	votes: dict[str, float], numbers: dict[str, int], top: int, players: dict[str, str], unmapped: set[str], *, weighted: bool,
 ) -> list[Row]:
-	""" Rows of one award, in a fixed order that never depends on the votes; adds to unmapped the players with no valid username.
+	""" Nominees of one award, in a fixed order that never depends on the votes; adds to unmapped the players with no valid username.
 
 	Args:
-		numbers: The form's number of each choice ("7 - Guill"), which orders the rows; unnumbered answers come last, alphabetically.
+		numbers:  The form's number of each choice ("7 - Guill"), which orders the rows; unnumbered answers come last, alphabetically.
+		weighted: Whether votes are weighted by streamer, which nominates by share of the votes instead of by voters.
 	"""
-	most_voted: list[str] = sorted(votes, key=lambda name: -votes[name])[:top]
-	kept: list[str] = nominees or sorted(most_voted, key=lambda name: (numbers.get(name, len(votes) + 1000), name.casefold()))
+	minimum: float = STREAMER_SHARE * sum(votes.values()) if weighted else MIN_VOTERS
+	nominated: list[str] = [name for name in sorted(votes, key=lambda name: -votes[name]) if votes[name] >= minimum][:top]
+	kept: list[str] = sorted(nominated, key=lambda name: (numbers.get(name, len(votes) + 1000), name.casefold()))
 	total: float = sum(votes.values()) or 1
 	best: float = max((votes.get(name, 0) for name in kept), default=0) or 1
 	player_award: bool = all(is_player_answer(part.strip(), players) for name in kept for part in name.split("/"))
@@ -176,7 +182,6 @@ def award_rows(
 def main(csv_path: str, config_path: Path) -> None:
 	config: dict[str, object] = json.loads(config_path.read_text(encoding="utf-8"))
 	players: dict[str, str] = config.get("players", {})  # pyright: ignore[reportAssignmentType]
-	nominees: dict[str, list[str]] = config.get("nominees", {})  # pyright: ignore[reportAssignmentType]
 	top: int = config.get("top", 5)  # pyright: ignore[reportAssignmentType]
 
 	with open(csv_path, encoding="utf-8", newline="") as file:
@@ -185,7 +190,7 @@ def main(csv_path: str, config_path: Path) -> None:
 	streamer_column: str | None = next((column for column in columns if "streamer" in column.casefold()), None)
 	streamers: list[str] = [row[streamer_column] if streamer_column else "" for row in rows]
 	counts: Counter[str] = Counter(streamers)
-	weight: dict[str, float] = {s: 1 / max(1, n / len(counts)) for s, n in counts.items()}
+	weight: dict[str, float] = {s: 1 / max(1, n / len(counts)) if streamer_column else 1 for s, n in counts.items()}
 
 	awards: list[Award] = []
 	unmapped: set[str] = set()
@@ -200,7 +205,7 @@ def main(csv_path: str, config_path: Path) -> None:
 					numbers[name] = int(number[0])
 		header, *desc = [line.strip() for line in question.splitlines() if line.strip()]
 		title: str = header.split(" - ", 1)[1].strip()
-		awards.append(award(title, " ".join(desc), award_rows(votes, numbers, nominees.get(title, []), top, players, unmapped)))
+		awards.append(award(title, " ".join(desc), award_rows(votes, numbers, top, players, unmapped, weighted=streamer_column is not None)))
 
 	command: str = f"data modify storage survisland:awards data set value {snbt({'awards': awards})}"
 	if len(command) > COMMAND_LIMIT:

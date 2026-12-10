@@ -18,9 +18,7 @@ Les résultats du formulaire s'affichent sur un panneau dans le monde : titre, n
    Si le formulaire demande quel streamer chaque votant a suivi, les votes sont pondérés pour que chaque communauté pèse autant. Sans cette question, chaque vote compte pour un.
 4. En jeu, colle le contenu de `command.txt` dans un command block et active-le une fois.
 
-Options de `awards_config.json` :
-- `top` : nombre de nominés gardés par award (5 par défaut), parmi les plus votés.
-- `nominees` : impose la liste et l'ordre des nominés d'un award, par son titre, par exemple `{"Héros de la saison": ["Guill", "Mathox"]}`. Utile pour montrer un nominé à 0 %, absent du CSV.
+Un candidat est nominé avec au moins 5 % des votes pondérés quand le formulaire demande le streamer, sinon avec au moins 2 votes : un seul vote n'est qu'une mention honorable. Seuls les nominés s'affichent, les plus votés d'abord retenus, dans la limite de `top` (5 par défaut) dans `awards_config.json`.
 
 Les lignes suivent la numérotation des choix du formulaire (`7 - Guill`), jamais les votes, pour ne pas trahir le gagnant.
 

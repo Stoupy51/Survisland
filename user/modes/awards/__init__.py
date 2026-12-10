@@ -48,8 +48,10 @@ def generate_setup() -> None:
 	ease: str = ",".join(str(value) for value in EASE)
 
 	write_function(f"{ns}:awards/setup", f"""
-# Objectives, constants, bar colors and the ease-out curve of the reveal
+# Objectives, constants, bar colors, the ease-out curve of the reveal, and the team that outlines the winners' mannequins in gold
 {objectives}
+team add {t}.gold
+team modify {t}.gold color gold
 {constants}
 data modify storage {ns}:awards temp.colors set value [{colors}]
 data modify storage {ns}:awards ease set value [{ease}]
