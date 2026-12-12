@@ -35,6 +35,8 @@ USERNAME: re.Pattern[str] = re.compile(r"\w{3,16}", re.ASCII)
 """ A valid Minecraft username; any other answer gets no head nor mannequin, since one bad name voids the whole label. """
 QUESTION: re.Pattern[str] = re.compile(r"\d+ - ")
 """ Start of an award question's header, which the form numbers. """
+GRADE: re.Pattern[str] = re.compile(r"(\d+)/(\d+)")
+""" An answer to the season grade question ("17/20"). """
 STREAMER_SHARE: float = 0.05
 """ Share of an award's weighted votes that nominates a candidate when voters followed streamers. """
 MIN_VOTERS: int = 2
@@ -75,6 +77,15 @@ class Award:
 	top: float
 	""" Top of the highest row, where the header starts. """
 	rows: list[Row]
+
+
+@dataclass(frozen=True)
+class Season:
+	awards: list[Award]
+	unmapped: set[str]
+	""" Players named by a nominee with no valid username, shown without head nor mannequin. """
+	grade: str
+	""" Weighted average of the season's grades ("16.85/20"), empty when the form asks for none. """
 
 
 # Functions
@@ -179,7 +190,8 @@ def award_rows(
 	return rows
 
 
-def main(csv_path: str, config_path: Path) -> None:
+def read_season(csv_path: str, config_path: Path) -> Season:
+	""" Awards, nominees and season grade of a form's answers, as the panel shows them. """
 	config: dict[str, object] = json.loads(config_path.read_text(encoding="utf-8"))
 	players: dict[str, str] = config.get("players", {})  # pyright: ignore[reportAssignmentType]
 	top: int = config.get("top", 5)  # pyright: ignore[reportAssignmentType]
@@ -207,14 +219,39 @@ def main(csv_path: str, config_path: Path) -> None:
 		title: str = header.split(" - ", 1)[1].strip()
 		awards.append(award(title, " ".join(desc), award_rows(votes, numbers, top, players, unmapped, weighted=streamer_column is not None)))
 
-	command: str = f"data modify storage survisland:awards data set value {snbt({'awards': awards})}"
+	grade_column: str | None = next((column for column in columns if "une note" in column), None)
+	grades: list[str] = [row[grade_column] if grade_column else "" for row in rows]
+	return Season(awards, unmapped, grade=season_grade(grades, [weight[streamer] for streamer in streamers]))
+
+
+def season_grade(answers: list[str], weights: list[float]) -> str:
+	""" Weighted average of the "17/20" answers, ignoring the others, empty when there is none.
+
+	>>> season_grade(["16/20", "", "18/20"], [1, 1, 0.5])
+	'16.67/20'
+	"""
+	graded: list[tuple[float, re.Match[str]]] = [
+		(weight, match) for answer, weight in zip(answers, weights, strict=True) if (match := GRADE.fullmatch(answer.strip()))
+	]
+	if not graded:
+		return ""
+	mean: float = sum(weight * int(match[1]) for weight, match in graded) / sum(weight for weight, _ in graded)
+	return f"{mean:.2f}/{graded[0][1][2]}"
+
+
+def main(csv_path: str, config_path: Path) -> None:
+	season: Season = read_season(csv_path, config_path)
+	command: str = f"data modify storage survisland:awards data set value {snbt({'awards': season.awards})}"
 	if len(command) > COMMAND_LIMIT:
 		sys.exit(f"The command is {len(command)} characters long, over the {COMMAND_LIMIT} a command block takes: lower 'top'.")
+
 	sys.stdout.reconfigure(encoding="utf-8")  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
 	print(command)
-	print(f"{len(command)} characters, {len(awards)} awards", file=sys.stderr)
-	if unmapped:
-		print(f"No skin for {', '.join(sorted(unmapped))}: map them to usernames under 'players'", file=sys.stderr)
+	print(f"{len(command)} characters, {len(season.awards)} awards", file=sys.stderr)
+	if season.grade:
+		print(f"Weighted season grade: {season.grade}", file=sys.stderr)
+	if season.unmapped:
+		print(f"No skin for {', '.join(sorted(season.unmapped))}: map them to usernames under 'players'", file=sys.stderr)
 
 
 if __name__ == "__main__":
