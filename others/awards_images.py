@@ -1,9 +1,9 @@
-""" Draws one image per award from a Google Form CSV, a copy of the in-game panel for the hosts: same nominees, order, percentages, font and colors.
+""" Draws one image per award from a Google Form CSV to match the in-game panel.
 
 Usage, from the project's root: python -m others.awards_images <answers.csv> [config.json]
 
 Images go to others/output/<CSV name>/. The nominees come from awards_command.py, so both always agree.
-The font and the block colors are read from the Minecraft jar, the skin heads from mc-heads.net, cached in others/output/heads/.
+The font and block colors come from the Minecraft jar. Heads use Mojang skins, cached by texture in others/output/heads/.
 """
 # Imports
 import json
@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import urllib.request
+from base64 import b64decode
 from dataclasses import dataclass
 from functools import cache
 from io import BytesIO
@@ -68,7 +69,8 @@ def glyphs() -> dict[str, Glyph]:
 		providers: list[JsonDict] = json.loads(jar.read("assets/minecraft/font/include/default.json"))["providers"]
 		for provider in providers:
 			chars: list[str] = provider["chars"]
-			sheet: Image.Image = Image.open(BytesIO(jar.read(f"assets/minecraft/textures/{provider['file'].removeprefix('minecraft:')}")))
+			texture = provider["file"].removeprefix("minecraft:")
+			sheet: Image.Image = Image.open(BytesIO(jar.read(f"assets/minecraft/textures/{texture}")))
 			alpha: Image.Image = sheet.convert("RGBA").getchannel("A")
 			width, height = alpha.width // len(chars[0]), alpha.height // len(chars)
 			for row, line in enumerate(chars):
@@ -124,22 +126,51 @@ def block_color(block: str, light: float = FACE_SHADE) -> RGB:
 	return red, green, blue
 
 
+def skin_head(skin: Image.Image) -> Image.Image:
+	""" Overlay the hat on the face, including partially transparent pixels.
+
+	>>> skin = Image.new("RGBA", (64, 32))
+	>>> skin.putpixel((8, 8), (0, 0, 255, 255))
+	>>> skin.putpixel((40, 8), (255, 0, 0, 128))
+	>>> skin_head(skin).getpixel((0, 0))
+	(128, 0, 127, 255)
+	"""
+	face = skin.crop((8, 8, 16, 16))
+	face.alpha_composite(skin.crop((40, 8, 48, 16)))
+	return face
+
+
+@cache
 def head(username: str) -> Image.Image:
-	""" The 8 by 8 face of a player's skin, hat layer included. """
-	path: Path = OUTPUT / "heads" / f"{username}.png"
-	if not path.exists():
-		path.parent.mkdir(parents=True, exist_ok=True)
-		request = urllib.request.Request(f"https://mc-heads.net/avatar/{username}/8", headers={"User-Agent": "survisland-awards"})
-		with urllib.request.urlopen(request, timeout=10) as response:
-			path.write_bytes(response.read())
-	return Image.open(path).convert("RGBA").resize((8, 8), Image.Resampling.NEAREST)
+	with urllib.request.urlopen(f"https://api.mojang.com/users/profiles/minecraft/{username}", timeout=10) as response:
+		uuid: str = json.load(response)["id"]
+	with urllib.request.urlopen(f"https://sessionserver.mojang.com/session/minecraft/profile/{uuid}", timeout=10) as response:
+		properties: list[JsonDict] = json.load(response)["properties"]
+
+	encoded = next(prop["value"] for prop in properties if prop["name"] == "textures")
+	textures: JsonDict = json.loads(b64decode(encoded))["textures"]
+	if "SKIN" not in textures:
+		with urllib.request.urlopen(f"https://mc-heads.net/avatar/{uuid}/8", timeout=10) as response:
+			return Image.open(BytesIO(response.read())).convert("RGBA")
+
+	texture = textures["SKIN"]["url"].rsplit("/", 1)[-1]
+	path = OUTPUT / "heads" / f"{texture}.png"
+	if path.exists():
+		return Image.open(path).convert("RGBA")
+
+	with urllib.request.urlopen(f"https://textures.minecraft.net/texture/{texture}", timeout=10) as response:
+		face = skin_head(Image.open(BytesIO(response.read())).convert("RGBA"))
+	path.parent.mkdir(parents=True, exist_ok=True)
+	face.save(path)
+	return face
 
 
 def draw_award(award: Award, number: int) -> Image.Image:
 	""" The panel of one award as the reveal leaves it, its width fitted to the content. """
 	labels: list[list[str]] = [wrap(row.name, NAME_MAX - HEAD * len(row.mcs), bold=row.win) for row in award.rows]
 	name_width: int = max(
-		HEAD * len(row.mcs) + max(text_width(line, bold=row.win) for line in lines) for row, lines in zip(award.rows, labels, strict=True)
+		HEAD * len(row.mcs) + max(text_width(line, bold=row.win) for line in lines)
+		for row, lines in zip(award.rows, labels, strict=True)
 	)
 	rows_width: int = name_width + 5 + BAR + 5 + max(text_width(f"{row.pct} %", bold=True) for row in award.rows)
 	title: str = f"{number}. {award.title}"
