@@ -203,6 +203,7 @@ def read_season(csv_path: str, config_path: Path) -> Season:
 	streamers: list[str] = [row[streamer_column] if streamer_column else "" for row in rows]
 	counts: Counter[str] = Counter(streamers)
 	weight: dict[str, float] = {s: 1 / max(1, n / len(counts)) if streamer_column else 1 for s, n in counts.items()}
+	weight["Commu Survisland"] = 1
 
 	awards: list[Award] = []
 	unmapped: set[str] = set()
