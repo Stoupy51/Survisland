@@ -204,6 +204,9 @@ def read_season(csv_path: str, config_path: Path) -> Season:
 	counts: Counter[str] = Counter(streamers)
 	weight: dict[str, float] = {s: 1 / max(1, n / len(counts)) if streamer_column else 1 for s, n in counts.items()}
 	weight["Commu Survisland"] = 1
+	for streamer, n in counts.items():
+		import stouputils as stp
+		stp.info(f"{streamer:>{max(len(x) for x in streamers)}}: {n:4d} votes, weight {weight[streamer]:.3f}", file=sys.stderr)
 
 	awards: list[Award] = []
 	unmapped: set[str] = set()
