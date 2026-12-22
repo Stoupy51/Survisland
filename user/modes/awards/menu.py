@@ -27,9 +27,9 @@ scoreboard objectives add {t}.drop minecraft.dropped:minecraft.warped_fungus_on_
 scoreboard objectives add {t}.goto trigger
 """)
 	for name, objective in (("dropped", f"{t}.drop"), ("goto", f"{t}.goto")):
-		advancement: JsonDict = {"criteria": {"requirement": {"trigger": "minecraft:tick", "conditions": {"player": [
-			{"condition": "minecraft:entity_scores", "entity": "this", "scores": {objective: {"min": 1}}},
-		]}}}, "rewards": {"function": f"{ns}:awards/menu/{name}"}}
+		advancement: JsonDict = {"criteria": {"requirement": {"trigger": "minecraft:tick", "conditions": {"player":
+			{"type": "minecraft:entity_scores", "entity": "this", "scores": {objective: {"min": 1}}},
+		}}}, "rewards": {"function": f"{ns}:awards/menu/{name}"}}
 		Mem.ctx.data[ns].advancements[f"awards_{name}"] = set_json_encoder(Advancement(advancement), max_level=-1)
 
 	write_function(f"{ns}:awards/menu/dropped", f"""

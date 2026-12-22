@@ -1,24 +1,28 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
-#moj_import <minecraft:fog.glsl>
+#ifdef AFFECTED_BY_FOG_AND_LIGHT
+#include <minecraft:fog.glsl>
 #endif
 
-#moj_import <minecraft:dynamictransforms.glsl>
-#moj_import <minecraft:globals.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:oit.glsl>
 
 uniform sampler2D Sampler0;
 
-#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
-in float sphericalVertexDistance;
-in float cylindricalVertexDistance;
+#ifdef AFFECTED_BY_FOG_AND_LIGHT
+layout(location = 0) in float sphericalVertexDistance;
+layout(location = 1) in float cylindricalVertexDistance;
 #endif
 
-in vec4 vertexColor;
-in vec2 texCoord0;
-flat in int isCrt;
+layout(location = 2) in vec4 vertexColor;
+layout(location = 3) in vec2 texCoord0;
+layout(location = 4) flat in int isCrt;
 
-out vec4 fragColor;
+#ifndef OIT_ALPHA_ONLY
+layout(location = 0) out vec4 fragColor;
+#endif
 
 #ifdef IS_GRAYSCALE
 #define GLYPH(uv) texture(Sampler0, uv).r
@@ -39,30 +43,37 @@ vec4 crtColor(vec4 texColor) {
     return vec4(phosphor * scanline * flicker * 1.4, max(texColor.a, max(red, blue)) * vertexColor.a);
 }
 
-void main() {
-#ifdef IS_GRAYSCALE
-    vec4 texColor = texture(Sampler0, texCoord0).rrrr;
-#else
-    vec4 texColor = texture(Sampler0, texCoord0);
-#endif
+vec4 calculateFinalColor(vec4 color) {
+    #ifdef AFFECTED_BY_FOG_AND_LIGHT
+    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+    #endif
 
-#ifdef IS_SEE_THROUGH
-    vec4 color = texColor * vertexColor;
-#else
+    #ifdef OIT_ACCUMULATE
+    color = sampleColorForAccumulation(color);
+    #endif
+
+    return color;
+}
+
+void main() {
+    #ifdef IS_GRAYSCALE
+    vec4 texColor = texture(Sampler0, texCoord0).rrrr;
+    #else
+    vec4 texColor = texture(Sampler0, texCoord0);
+    #endif
+
     vec4 color = texColor * vertexColor * ColorModulator;
-#endif
     if (isCrt == 1) {
         color = crtColor(texColor) * ColorModulator;
     }
+
     if (color.a < 0.1) {
         discard;
     }
 
-#ifdef IS_SEE_THROUGH
-    fragColor = color * ColorModulator;
-#elif defined(IS_GUI)
-    fragColor = color;
-#else
-    fragColor = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
-#endif
+    #ifdef OIT_ALPHA_ONLY
+    executeAlphaOnlyPhase(gl_FragCoord.z, color.a);
+    #else
+    fragColor = calculateFinalColor(color);
+    #endif
 }

@@ -66,7 +66,7 @@ particle happy_villager ~ ~ ~ 0.25 0.0 0.25 0 100
 
 	# Advancement triggered when a creative player punches a cushion interaction
 	# (26.x entity predicates are maps of sub-predicates, e.g. "type_specific/player")
-	json_content: JsonDict = {"criteria":{"requirement":{"trigger":"minecraft:player_hurt_entity","conditions":{"player":{"type_specific/player":{"gamemode":["creative"]}},"entity":{"entity_type":"minecraft:interaction","nbt":f'{{Tags:["{ns}.cushion"]}}'}}}},"rewards":{"function":f"{ns}:cushion/punch_adv"}}
+	json_content: JsonDict = {"criteria":{"requirement":{"trigger":"minecraft:player_hurt_entity","conditions":{"player":{"type":"minecraft:entity_properties","entity":"this","predicate":{"type_specific/player":{"gamemode":["creative"]}}},"entity":{"type":"minecraft:entity_properties","entity":"this","predicate":{"entity_type":"minecraft:interaction","nbt":f'{{Tags:["{ns}.cushion"]}}'}}}}},"rewards":{"function":f"{ns}:cushion/punch_adv"}}
 	Mem.ctx.data[ns].advancements["cushion_punch"] = set_json_encoder(Advancement(json_content), max_level=-1)
 	write_function(f"{ns}:cushion/punch_adv", f"""
 # Advancement revoke

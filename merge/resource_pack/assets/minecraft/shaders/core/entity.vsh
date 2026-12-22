@@ -1,53 +1,55 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 #if defined(PER_FACE_LIGHTING) || !defined(NO_CARDINAL_LIGHTING)
-#moj_import <minecraft:light.glsl>
+#include <minecraft:light.glsl>
 #endif
-#moj_import <minecraft:fog.glsl>
-#moj_import <minecraft:dynamictransforms.glsl>
-#moj_import <minecraft:projection.glsl>
-#moj_import <minecraft:sample_lightmap.glsl>
-#moj_import <minecraft:globals.glsl>
+#include <minecraft:fog.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:projection.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:sample_lightmap.glsl>
 
-in vec3 Position;
-in vec4 Color;
-in vec2 UV0;
-in ivec2 UV1;
-in ivec2 UV2;
-in vec3 Normal;
+layout(location = 0) in vec3 Position;
+layout(location = 1) in vec4 Color;
+layout(location = 2) in vec2 UV0;
+layout(location = 3) in ivec2 UV1;
+layout(location = 4) in ivec2 UV2;
+layout(location = 5) in vec3 Normal;
 
 uniform sampler2D Sampler0;
 
-#ifndef NO_OVERLAY
+#if !defined(NO_OVERLAY) && !defined(OIT_ALPHA_ONLY)
 uniform sampler2D Sampler1;
 #endif
 
-#ifndef EMISSIVE
+#if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
 uniform sampler2D Sampler2;
 #endif
 
-out float sphericalVertexDistance;
-out float cylindricalVertexDistance;
+layout(location = 0) out float sphericalVertexDistance;
+layout(location = 1) out float cylindricalVertexDistance;
 
 #ifdef PER_FACE_LIGHTING
-out vec4 vertexPerFaceColorBack;
-out vec4 vertexPerFaceColorFront;
+layout(location = 2) out vec4 vertexPerFaceColorBack;
+layout(location = 3) out vec4 vertexPerFaceColorFront;
 #else
-out vec4 vertexColor;
+layout(location = 2) out vec4 vertexColor;
 #endif
 
 #ifndef EMISSIVE
-out vec4 lightMapColor;
+layout(location = 4) out vec4 lightMapColor;
 #endif
 
 #ifndef NO_OVERLAY
-out vec4 overlayColor;
+layout(location = 5) out vec4 overlayColor;
 #endif
 
-out vec2 texCoord0;
-
-flat out int isMarker;
-out float screenY;
+layout(location = 6) out vec2 texCoord0;
+layout(location = 8) flat out int isMarker;
+#ifdef GLINT
+layout(location = 7) out vec2 texCoordGlint;
+#endif
 
 void main() {
     vec4 _v0 = textureLod(Sampler0, vec2(0.001, 0.001), 0.0);
@@ -60,9 +62,8 @@ void main() {
             _m0[1] = vec2(-1.0, -1.0);
             _m0[2] = vec2(1.0, -1.0);
             _m0[3] = vec2(1.0, 1.0);
-            vec2 _v1 = _m0[gl_VertexID % 4];
+            vec2 _v1 = _m0[gl_VertexIndex % 4];
             gl_Position = vec4(_v1, 0.0, 1.0);
-            screenY = _v1.y;
             float _f0 = 14.0;
             float _f1 = 2.0;
             float _f2 = _f0 - 1.0;
@@ -76,19 +77,20 @@ void main() {
             _m1[1] = vec2(0.0, _f7);
             _m1[2] = vec2(1.0, _f7);
             _m1[3] = vec2(1.0, _f6);
-            texCoord0 = _m1[gl_VertexID % 4];
+            texCoord0 = _m1[gl_VertexIndex % 4];
+#ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
+            gl_Position.z = 0.0;
+#else
             gl_Position.z = -1.0;
+#endif
         } else {
             isMarker = 0;
-            screenY = 0.0;
             gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
-            // Note: numFrames (14.0) used here to maintain logic
             texCoord0 = UV0 * vec2(1.0, 1.0 / 14.0);
         }
     } else {
         // A skin whose unused top left texel carries the "SVL" signature is drawn as a hologram
         isMarker = all(lessThan(abs(_v0.rgb * 255.0 - vec3(83.0, 86.0, 76.0)), vec3(0.5))) ? 2 : 0;
-        screenY = 0.0;
         gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
         texCoord0 = UV0;
     }
@@ -106,16 +108,19 @@ void main() {
     vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, Color);
 #endif
 
-#ifndef EMISSIVE
+#if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
     lightMapColor = sample_lightmap(Sampler2, UV2);
 #endif
 
-#ifndef NO_OVERLAY
+#if !defined(NO_OVERLAY) && !defined(OIT_ALPHA_ONLY)
     overlayColor = texelFetch(Sampler1, UV1, 0);
 #endif
 
-    // texCoord0 is already set in the logic above
 #ifdef APPLY_TEXTURE_MATRIX
     texCoord0 = (TextureMat * vec4(texCoord0, 0.0, 1.0)).xy;
+#endif
+
+#ifdef GLINT
+    texCoordGlint = (TextureMat * vec4(UV0, 0.0, 1.0)).xy;
 #endif
 }

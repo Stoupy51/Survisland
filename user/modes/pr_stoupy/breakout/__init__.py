@@ -382,7 +382,7 @@ def generate_levels(arena: Arena) -> None:
 		f"execute if entity @a[tag={tag},{arena.same},scores={{{tag}.color={index}}}] run scoreboard players operation #{MODE}_remaining {ns}.data += #{MODE}_bricks_{color.name} {ns}.data"
 		for index, color in enumerate(COLORS) if color is not MULTIBALL
 	)
-	bumper_blocks: str = "\n".join(f'execute if score @s {tag}.color matches {index} run data modify entity @s block_state.Name set value "{color.blocks[0]}"' for index, color in enumerate(COLORS))
+	bumper_blocks: str = "\n".join(f'execute if score @s {tag}.color matches {index} run data modify entity @s block_state set value "{color.blocks[0]}"' for index, color in enumerate(COLORS))
 	place_level_block: str = "\n".join(
 		f"execute if score #{MODE}_level {ns}.data matches {level} at @e[type=minecraft:marker,tag={tag}.level_block,{arena.same}] run setblock ~ ~ ~ {block}"
 		for level, block in enumerate(LEVEL_BLOCKS, start=1)

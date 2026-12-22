@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 # Constants
 INPUT_KEYS: tuple[str, ...] = ("forward", "backward", "left", "right", "jump", "sneak", "sprint")
-""" The seven keys readable through a 26.2 input predicate (see InputPredicate.java).
+""" The seven keys readable through an input predicate (see InputPredicate.java).
 Each one is the raw key state, so "sprint" is the sprint key itself and misses a sprint started by double tapping forward.
 """
 

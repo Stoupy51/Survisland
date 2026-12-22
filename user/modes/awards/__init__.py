@@ -72,7 +72,7 @@ def generate_steps() -> None:
 
 	write_function(f"{ns}:awards/remote", f"""
 # Right click with the remote: next step, or back one while sneaking; every remote drives the same panel
-execute if predicate {{condition:"minecraft:entity_properties",entity:"this",predicate:{{flags:{{is_sneaking:true}}}}}} run return run function {ns}:awards/prev
+execute if predicate {{type:"minecraft:entity_properties",entity:"this",predicate:{{flags:{{is_sneaking:true}}}}}} run return run function {ns}:awards/prev
 function {ns}:awards/next
 """)
 	write_function(f"{ns}:awards/next", f"""

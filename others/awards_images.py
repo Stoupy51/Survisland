@@ -26,7 +26,7 @@ from user.modes.awards import BAR_COLORS
 
 # Constants
 type RGB = tuple[int, int, int]
-MINECRAFT_JAR: Path = Path(os.environ["APPDATA"]) / ".minecraft/versions/26.3/26.3.jar"
+MINECRAFT_JAR: Path = Path(os.environ["APPDATA"]) / ".minecraft/versions/26.4.1/26.4.1.jar"
 """ Client jar the font and the block textures are read from. """
 OUTPUT: Path = Path(__file__).with_name("output")
 SCALE: int = 4

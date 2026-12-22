@@ -17,7 +17,7 @@ Les résultats du formulaire s'affichent sur un panneau dans le monde : titre, n
    ```
    Si le formulaire demande quel streamer chaque votant a suivi, les votes sont pondérés pour que chaque communauté pèse autant. Sans cette question, chaque vote compte pour un. Le script affiche aussi la note moyenne de la saison, pondérée de la même façon.
 4. En jeu, colle le contenu de `command.txt` dans un command block et active-le une fois.
-5. Pour les hosts, génère une image par award, copie du panneau révélé : mêmes nominés, ordre, pourcentages, police et couleurs. Les images vont dans `others/output/<nom du CSV>/`. Lance-le depuis la racine du projet, avec Minecraft 26.3 installé, dont il lit la police et les textures :
+5. Pour les hosts, génère une image par award, copie du panneau révélé : mêmes nominés, ordre, pourcentages, police et couleurs. Les images vont dans `others/output/<nom du CSV>/`. Lance-le depuis la racine du projet, avec Minecraft 26.4.1 installé, dont il lit la police et les textures :
    ```
    python -m others.awards_images "<réponses.csv>"
    ```

@@ -118,12 +118,12 @@ def generate_predicates(mode: CrewMode) -> None:
 	predicates["riding"] = {"minecraft:vehicle": {}}
 
 	for path, entity_predicate in predicates.items():
-		json_content: JsonDict = {"condition": "minecraft:entity_properties", "entity": "this", "predicate": entity_predicate}
+		json_content: JsonDict = {"type": "minecraft:entity_properties", "entity": "this", "predicate": entity_predicate}
 		Mem.ctx.data[ns].predicates[path] = set_json_encoder(Predicate(json_content), max_level=-1)
 
 	# Inside a selector it filters before limit and sort, where an "if score" after the selector would come too late
 	group: JsonDict = {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": f"#{mode.id}_group"}, "score": f"{ns}.data"}
-	same_group: JsonDict = {"condition": "minecraft:entity_scores", "entity": "this", "scores": {f"{ns}.{mode.id}.group": {"min": group, "max": group}}}
+	same_group: JsonDict = {"type": "minecraft:entity_scores", "entity": "this", "scores": {f"{ns}.{mode.id}.group": {"min": group, "max": group}}}
 	Mem.ctx.data[ns].predicates[f"{mode.path}/same_group"] = set_json_encoder(Predicate(same_group), max_level=-1)
 
 

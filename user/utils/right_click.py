@@ -8,7 +8,7 @@ def main() -> None:
 	ns: str = Mem.ctx.project_id
 
 	# Right click
-	json_content: JsonDict = {"criteria":{"requirement":{"trigger":"minecraft:tick","conditions":{"player":[{"condition":"minecraft:entity_scores","entity":"this","scores":{f"{ns}.right_click":{"min":1}}}]}}},"rewards":{"function":f"{ns}:utils/right_click"}}
+	json_content: JsonDict = {"criteria":{"requirement":{"trigger":"minecraft:tick","conditions":{"player":{"type":"minecraft:entity_scores","entity":"this","scores":{f"{ns}.right_click":{"min":1}}}}}},"rewards":{"function":f"{ns}:utils/right_click"}}
 	Mem.ctx.data[ns].advancements["right_click"] = set_json_encoder(Advancement(json_content), max_level=-1)
 	parchemin = Item.from_id("parchemin")
 	deployed_parchemin = Item.from_id("deployed_parchemin")

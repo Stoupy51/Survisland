@@ -28,6 +28,8 @@ def main() -> None:
 				},
 				"title": {"text":f"{label} {remaining_time}","color":"aqua"},
 				"description": "",
+				# Required on every root that has a display, even one only ever shown as a toast
+				"background": "minecraft:gui/advancements/backgrounds/stone",
 				"frame": "task",
 				"show_toast": True,
 				"announce_to_chat": False,

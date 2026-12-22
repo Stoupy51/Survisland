@@ -204,9 +204,9 @@ def generate_catch() -> None:
 	tag: str = f"{ns}.{MODE}"
 
 	json_content: JsonDict = {
-		"criteria": {"requirement": {"trigger": "minecraft:player_hurt_entity", "conditions": {"entity": [
-			{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:ocelot", "entity_tags": {"all_of": [f"{tag}.rat"]}}}
-		]}}},
+		"criteria": {"requirement": {"trigger": "minecraft:player_hurt_entity", "conditions": {"entity":
+			{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:ocelot", "entity_tags": {"all_of": [f"{tag}.rat"]}}}
+		}}},
 		"rewards": {"function": f"{root}/hit"},
 	}
 	Mem.ctx.data[ns].advancements[f"{LAB}/rats_hit"] = set_json_encoder(Advancement(json_content), max_level=-1)
@@ -266,9 +266,9 @@ def generate_release(same_arena: str, same_carrier: str, summon_variant: str) ->
 
 	for trigger, name in (("minecraft:player_hurt_entity", "hit"), ("minecraft:player_interacted_with_entity", "use")):
 		json_content: JsonDict = {
-			"criteria": {"requirement": {"trigger": trigger, "conditions": {"entity": [
-				{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:interaction", "entity_tags": {"all_of": [f"{tag}.collector"]}}},
-			]}}},
+			"criteria": {"requirement": {"trigger": trigger, "conditions": {"entity":
+				{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:interaction", "entity_tags": {"all_of": [f"{tag}.collector"]}}},
+			}}},
 			"rewards": {"function": f"{root}/collect"},
 		}
 		Mem.ctx.data[ns].advancements[f"{LAB}/rats_{name}_collector"] = set_json_encoder(Advancement(json_content), max_level=-1)
