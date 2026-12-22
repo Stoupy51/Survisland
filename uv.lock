@@ -1189,7 +1189,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "stewbeet", specifier = ">=3.19.3" }]
+requires-dist = [{ name = "stewbeet", specifier = ">=3.21.0" }]
 
 [[package]]
 name = "tokenstream"
