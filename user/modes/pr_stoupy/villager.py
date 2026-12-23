@@ -53,9 +53,9 @@ execute at @n[type=marker,tag={tag}.spawn] run setblock ~ ~-2 ~ minecraft:redsto
 """)
 
 	json_content: JsonDict = {
-		"criteria": {"requirement": {"trigger": "minecraft:player_interacted_with_entity", "conditions": {"entity": [
-			{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:villager", "entity_tags": {"all_of": [tag]}}}
-		]}}},
+		"criteria": {"requirement": {"trigger": "minecraft:player_interacted_with_entity", "conditions": {"entity":
+			{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:villager", "entity_tags": {"all_of": [tag]}}}
+		}}},
 		"rewards": {"function": f"{root}/talk"},
 	}
 	Mem.ctx.data[ns].advancements[f"{LAB}/villager_click"] = set_json_encoder(Advancement(json_content), max_level=-1)

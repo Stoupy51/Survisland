@@ -73,7 +73,7 @@ def write_match_predicate(path: str, matches: dict[str, str]) -> str:
 	for objective, fake in matches.items():
 		bound: JsonDict = {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": fake}, "score": f"{ns}.data"}
 		scores[objective] = {"min": bound, "max": bound}
-	Mem.ctx.data[ns].predicates[path] = set_json_encoder(Predicate({"condition": "minecraft:entity_scores", "entity": "this", "scores": scores}), max_level=-1)
+	Mem.ctx.data[ns].predicates[path] = set_json_encoder(Predicate({"type": "minecraft:entity_scores", "entity": "this", "scores": scores}), max_level=-1)
 	return f"predicate={ns}:{path}"
 
 
@@ -94,7 +94,7 @@ def generate_lobby() -> None:
 	""" Write the start pads, the start teleport and the solo switch shared by every start of the lab. """
 	ns: str = Mem.ctx.project_id
 	Mem.ctx.data[ns].block_tags["pr_stoupy/start_pad"] = set_json_encoder(BlockTag({"values": START_PAD_BLOCKS}))
-	Mem.ctx.data[ns].predicates[f"{LAB}/on_start_pad"] = set_json_encoder(Predicate({"condition": "minecraft:entity_properties", "entity": "this", "predicate": {
+	Mem.ctx.data[ns].predicates[f"{LAB}/on_start_pad"] = set_json_encoder(Predicate({"type": "minecraft:entity_properties", "entity": "this", "predicate": {
 		"stepping_on": {"block": {"blocks": f"#{ns}:pr_stoupy/start_pad"}},
 	}}), max_level=-1)
 

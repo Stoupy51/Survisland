@@ -10,9 +10,9 @@
 # @description		Convertit un vote (livre) en parchemin
 #
 
-# Setblock sign with the author and the page content
+# Setblock sign with the author and the page content, whose text only gets resolved with allow_op_features
 setblock ~ ~-2 ~ air
-setblock ~ ~-2 ~ oak_sign
+setblock ~ ~-2 ~ oak_sign{allow_op_features:true}
 data modify block ~ ~-2 ~ front_text.messages[0] set value [{"text":"Auteur : ","color":"gold","italic":false},{"nbt":"Item.components.\"minecraft:written_book_content\".author","storage":"survisland:main","interpret":false,"color":"yellow"}]
 $data modify block ~ ~-2 ~ front_text.messages[1] set value [{"nbt":"Item.components.\"minecraft:written_book_content\".pages[0].raw","storage":"survisland:main","interpret":true,"color":"$(text_color)","italic":false}]
 

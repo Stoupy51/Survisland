@@ -5,7 +5,6 @@ Both forms of an idol share one inventory texture whenever the artist sent a sin
 # Imports
 from copy import deepcopy
 from dataclasses import dataclass
-from typing import Any
 
 from stewbeet import (
 	Equipment,
@@ -211,14 +210,13 @@ def write_pendent_switch_modifiers() -> None:
 		"offhand":  {Item.from_id(idol.pendent).item_model: Item.from_id(idol.held_pendent).item_model for idol in pendents},
 	}
 	for slot, models in swaps.items():
-		# A list of conditional functions, which beet types as a plain JSON object
-		item_modifiers: Any = [
+		item_modifier: JsonDict = {"type": "minecraft:sequence", "functions": [
 			{
-				"function": "minecraft:set_components",
+				"type": "minecraft:set_components",
 				"components": {"minecraft:item_model": new_model},
-				"conditions": [{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {slot: {"components": {"minecraft:item_model": old_model}}}}}]
+				"condition": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {slot: {"components": {"minecraft:item_model": old_model}}}}}
 			}
 			for old_model, new_model in models.items()
-		]
-		Mem.ctx.data[ns].item_modifiers[f"switch_pendent_state/{slot}"] = set_json_encoder(ItemModifier(item_modifiers), max_level=-1)
+		]}
+		Mem.ctx.data[ns].item_modifiers[f"switch_pendent_state/{slot}"] = set_json_encoder(ItemModifier(item_modifier), max_level=-1)
 

@@ -1,21 +1,24 @@
-[
-	{
-		"condition": "minecraft:location_check",
-		"predicate": {
-			"block": {
-				"blocks": [
-					"minecraft:black_carpet"
-				]
+{
+	"type": "minecraft:all_of",
+	"terms": [
+		{
+			"type": "minecraft:location_check",
+			"predicate": {
+				"block": {
+					"blocks": [
+						"minecraft:black_carpet"
+					]
+				}
+			}
+		},
+		{
+			"type": "minecraft:location_check",
+			"offsetY": -1,
+			"predicate": {
+				"block": {
+					"blocks": "#survisland:concretes"
+				}
 			}
 		}
-	},
-	{
-		"condition": "minecraft:location_check",
-		"offsetY": -1,
-		"predicate": {
-			"block": {
-				"tag": "survisland:concretes"
-			}
-		}
-	}
-]
+	]
+}

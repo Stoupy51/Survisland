@@ -75,5 +75,13 @@ def beet_default(ctx: Context) -> None:
 			}
 		}
 
+	# Eating and equipping are silent unless the component names a sound
+	for item_id in Mem.definitions:
+		components = Item.from_id(item_id).components
+		if "consumable" in components:
+			components["consumable"].setdefault("sound", "minecraft:entity.generic.eat")
+		if "equippable" in components:
+			components["equippable"].setdefault("equip_sound", "minecraft:item.armor.equip_generic")
+
 	export_all_definitions_to_json(f"{Mem.ctx.directory}/definitions_debug.json", Mem.definitions)
 

@@ -460,9 +460,9 @@ kill @s
 
 	for trigger, name in (("minecraft:player_hurt_entity", "hit"), ("minecraft:player_interacted_with_entity", "use")):
 		json_content: JsonDict = {
-			"criteria": {"requirement": {"trigger": trigger, "conditions": {"entity": [
-				{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:interaction", "entity_tags": {"all_of": [f"{tag}.hitbox"]}}},
-			]}}},
+			"criteria": {"requirement": {"trigger": trigger, "conditions": {"entity":
+				{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "minecraft:interaction", "entity_tags": {"all_of": [f"{tag}.hitbox"]}}},
+			}}},
 			"rewards": {"function": f"{root}/click"},
 		}
 		Mem.ctx.data[ns].advancements[f"{LAB}/orbit_{name}_fragment"] = set_json_encoder(Advancement(json_content), max_level=-1)
@@ -592,7 +592,7 @@ kill @s
 
 	json_content: JsonDict = {
 		"criteria": {"requirement": {"trigger": "minecraft:entity_hurt_player", "conditions": {
-			"player": [{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_tags": {"all_of": [tag]}}}],
+			"player": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_tags": {"all_of": [tag]}}},
 			"damage": {"source_entity": {"entity_type": "minecraft:phantom"}},
 		}}},
 		"rewards": {"function": f"{root}/phantom_hit"},
