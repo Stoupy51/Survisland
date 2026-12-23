@@ -1,6 +1,14 @@
 
 # Imports
-from stewbeet import Advancement, Item, JsonDict, Mem, set_json_encoder, write_function
+from stewbeet import (
+	Advancement,
+	Item,
+	JsonDict,
+	Mem,
+	set_json_encoder,
+	write_function,
+	write_tick_file,
+)
 
 
 # Generates the right click detection system (advancement, switch case, coord stick)
@@ -29,7 +37,6 @@ execute if score #success {ns}.data matches 0 store success score #success {ns}.
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.snuffer positioned ^ ^ ^2 as @p[gamemode=!spectator,tag=!{ns}.temp,distance=..3] at @s run function {ns}:utils/snuffer
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s equipment.offhand.components."minecraft:custom_data".{ns}.snuffer positioned ^ ^ ^2 as @p[gamemode=!spectator,tag=!{ns}.temp,distance=..3] at @s run function {ns}:utils/snuffer
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.coord_stick run function {ns}:utils/coord_stick
-execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s equipment.offhand.components."minecraft:custom_data".{ns}.coord_stick run function {ns}:utils/coord_stick
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{mirror_freeze:true}}}}] run function {ns}:modes/pr_stoupy/mirror/toggle_freeze
 execute if score #success {ns}.data matches 0 store success score #success {ns}.data if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.awards_remote run function {ns}:awards/remote
 
@@ -42,5 +49,27 @@ tag @s remove {ns}.temp
 	write_function(f"{ns}:utils/coord_stick", f"""
 # Run relative function on the block in front of the player
 function #bs.view:at_aimed_block {{run:"function {ns}:utils/relative",with:{{}}}}
+""")
+
+	# The swap hands key sends the stick to the off hand: take it back and set a new second position
+	stick: str = f"*[custom_data~{{{ns}:{{coord_stick:true}}}}]"
+	write_tick_file(f"""
+# Coord stick: swap hands key
+execute as @a if items entity @s weapon.offhand {stick} unless items entity @s weapon.mainhand {stick} at @s run function {ns}:utils/coord_stick_swap
+""")
+	write_function(f"{ns}:utils/coord_stick_swap", f"""
+# Swap the hands back, an item display holding the other item meanwhile
+summon item_display ~ ~ ~ {{Tags:["{ns}.swap"]}}
+item replace entity @e[type=item_display,tag={ns}.swap,limit=1] contents from entity @s weapon.mainhand
+item replace entity @s weapon.mainhand from entity @s weapon.offhand
+item replace entity @s weapon.offhand from entity @e[type=item_display,tag={ns}.swap,limit=1] contents
+kill @e[type=item_display,tag={ns}.swap]
+
+function #bs.view:at_aimed_block {{run:"function {ns}:utils/relative_again",with:{{}}}}
+""")
+	write_function(f"{ns}:utils/relative_again", f"""
+# Keep the first position, if there is one
+execute if score @s {ns}.relative.x matches -2147483648.. run tag @s add {ns}.relative
+function {ns}:utils/relative
 """)
 
