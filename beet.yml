@@ -122,8 +122,7 @@ meta:
         load_dependencies: {
             "golf_ball": {"name":"GolfBall", "url":"https://github.com/Stoupy51/GolfBall","source":"modrinth", "modrinth_slug":"golf_ball"},
             "shopping_kart": {"name":"ShoppingKart", "url":"https://github.com/Stoupy51/ShoppingKart","source":"modrinth", "modrinth_slug":"shopping_kart", "has_resource_pack": True},
-            # Vendored in libs/datapack: Modrinth lists 1.5.1 for 26.4.1 but not 26.4, so StewBeet would take 1.5.0, which stops the server from starting
-            "survirec": {"name":"Survirec", "url":"https://github.com/Artyu24/Survirec", "version":[1, 5, 1]},
+            "survirec": {"name":"Survirec", "url":"https://github.com/Artyu24/Survirec","source":"modrinth", "modrinth_slug":"survirec"},
         }
 
         # Configuration for in-game manual
