@@ -1,0 +1,7 @@
+{
+	"category": "furnace_nbt_recipes:smelting",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["survisland:i/rice"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["survisland:i/cooked_rice"]},"count": 1}
+	}
+}

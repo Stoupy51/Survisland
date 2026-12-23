@@ -17,29 +17,29 @@ scoreboard players add #next_id survisland.id 1
 tag @e[type=block_display] add survisland.old
 
 # Summon block displays
-execute align xyz run summon block_display ~ ~-1 ~ {block_state:{Name:"minecraft:red_mushroom_block"}}
-execute align xyz run summon block_display ~1 ~-1 ~ {block_state:{Name:"minecraft:brown_mushroom_block"}}
-execute align xyz run summon block_display ~-1 ~-1 ~ {block_state:{Name:"minecraft:brown_mushroom_block"}}
-execute align xyz run summon block_display ~ ~-1 ~1 {block_state:{Name:"minecraft:brown_mushroom_block"}}
-execute align xyz run summon block_display ~ ~-1 ~-1 {block_state:{Name:"minecraft:brown_mushroom_block"}}
-execute align xyz run summon block_display ~1 ~ ~ {block_state:{Name:"minecraft:cobblestone_wall"}}
-execute align xyz run summon block_display ~-1 ~ ~ {block_state:{Name:"minecraft:cobblestone_wall"}}
-execute align xyz run summon block_display ~ ~ ~1 {block_state:{Name:"minecraft:cobblestone_wall"}}
-execute align xyz run summon block_display ~ ~ ~-1 {block_state:{Name:"minecraft:cobblestone_wall"}}
-execute align xyz run summon block_display ~1 ~1 ~ {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~-1 ~1 ~ {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~ ~1 ~1 {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~ ~1 ~-1 {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~1 ~2 ~ {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~-1 ~2 ~ {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~ ~2 ~1 {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~ ~2 ~-1 {block_state:{Name:"minecraft:iron_bars"}}
-execute align xyz run summon block_display ~1 ~3 ~ {block_state:{Name:"minecraft:andesite_stairs",Properties:{facing:"west"}}}
-execute align xyz run summon block_display ~-1 ~3 ~ {block_state:{Name:"minecraft:andesite_stairs",Properties:{facing:"east"}}}
-execute align xyz run summon block_display ~ ~3 ~1 {block_state:{Name:"minecraft:andesite_stairs",Properties:{facing:"north"}}}
-execute align xyz run summon block_display ~ ~3 ~-1 {block_state:{Name:"minecraft:andesite_stairs",Properties:{facing:"south"}}}
-execute align xyz run summon block_display ~ ~3 ~ {block_state:{Name:"minecraft:andesite_slab",Properties:{type:"top"}}}
-execute align xyz run summon block_display ~ ~4 ~ {block_state:{Name:"minecraft:birch_slab"}}
+execute align xyz run summon block_display ~ ~-1 ~ {block_state:{id:"minecraft:red_mushroom_block"}}
+execute align xyz run summon block_display ~1 ~-1 ~ {block_state:{id:"minecraft:brown_mushroom_block"}}
+execute align xyz run summon block_display ~-1 ~-1 ~ {block_state:{id:"minecraft:brown_mushroom_block"}}
+execute align xyz run summon block_display ~ ~-1 ~1 {block_state:{id:"minecraft:brown_mushroom_block"}}
+execute align xyz run summon block_display ~ ~-1 ~-1 {block_state:{id:"minecraft:brown_mushroom_block"}}
+execute align xyz run summon block_display ~1 ~ ~ {block_state:{id:"minecraft:cobblestone_wall"}}
+execute align xyz run summon block_display ~-1 ~ ~ {block_state:{id:"minecraft:cobblestone_wall"}}
+execute align xyz run summon block_display ~ ~ ~1 {block_state:{id:"minecraft:cobblestone_wall"}}
+execute align xyz run summon block_display ~ ~ ~-1 {block_state:{id:"minecraft:cobblestone_wall"}}
+execute align xyz run summon block_display ~1 ~1 ~ {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~-1 ~1 ~ {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~ ~1 ~1 {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~ ~1 ~-1 {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~1 ~2 ~ {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~-1 ~2 ~ {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~ ~2 ~1 {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~ ~2 ~-1 {block_state:{id:"minecraft:iron_bars"}}
+execute align xyz run summon block_display ~1 ~3 ~ {block_state:{id:"minecraft:andesite_stairs",properties:{facing:"west"}}}
+execute align xyz run summon block_display ~-1 ~3 ~ {block_state:{id:"minecraft:andesite_stairs",properties:{facing:"east"}}}
+execute align xyz run summon block_display ~ ~3 ~1 {block_state:{id:"minecraft:andesite_stairs",properties:{facing:"north"}}}
+execute align xyz run summon block_display ~ ~3 ~-1 {block_state:{id:"minecraft:andesite_stairs",properties:{facing:"south"}}}
+execute align xyz run summon block_display ~ ~3 ~ {block_state:{id:"minecraft:andesite_slab",properties:{type:"top"}}}
+execute align xyz run summon block_display ~ ~4 ~ {block_state:{id:"minecraft:birch_slab"}}
 tag @e[type=block_display,tag=!survisland.old] add survisland.s17_small_cage
 tag @e[type=block_display,tag=!survisland.old] add survisland.moving_structure
 scoreboard players operation @e[type=block_display,tag=!survisland.old] survisland.id = #next_id survisland.id

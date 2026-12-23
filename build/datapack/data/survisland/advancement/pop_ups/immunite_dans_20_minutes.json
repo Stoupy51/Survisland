@@ -3,6 +3,7 @@
 		"icon": {"id": "minecraft:stone","components": {"minecraft:item_model": "survisland:icon"}},
 		"title": {"text": "Immunité dans 20 minutes","color": "aqua"},
 		"description": "",
+		"background": "minecraft:gui/advancements/backgrounds/stone",
 		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,

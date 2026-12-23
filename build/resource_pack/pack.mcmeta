@@ -1,9 +1,9 @@
 {
 	"pack": {
-		"pack_format": 88,
+		"pack_format": 104,
 		"description": "Survisland [2.10.0] by Stoupy51",
 		"min_format": [
-			88,
+			104,
 			0
 		],
 		"max_format": [
@@ -11,11 +11,5 @@
 			0
 		]
 	},
-	"id": "survisland",
-	"overlays": {
-		"entries": [
-			{"directory": "shaders_26_3","min_format": [93,0],"max_format": [100,1]},
-			{"directory": "shaders_26_4","min_format": [100,2],"max_format": [1000,0]}
-		]
-	}
+	"id": "survisland"
 }

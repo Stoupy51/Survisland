@@ -6,9 +6,9 @@
 				{
 					"type": "minecraft:item",
 					"name": "minecraft:apple",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_components",
+							"type": "minecraft:set_components",
 							"components": {
 								"minecraft:lore": [
 									{
@@ -23,7 +23,9 @@
 									]
 								],
 								"minecraft:max_stack_size": 1,
-								"minecraft:consumable": {},
+								"minecraft:consumable": {
+									"sound": "minecraft:entity.generic.eat"
+								},
 								"minecraft:food": {
 									"nutrition": 20,
 									"saturation": 12

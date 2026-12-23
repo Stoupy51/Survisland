@@ -6,11 +6,13 @@
 				{
 					"type": "minecraft:item",
 					"name": "minecraft:apple",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_components",
+							"type": "minecraft:set_components",
 							"components": {
-								"minecraft:consumable": {},
+								"minecraft:consumable": {
+									"sound": "minecraft:entity.generic.eat"
+								},
 								"minecraft:food": {
 									"nutrition": 4,
 									"saturation": 2.4,
@@ -30,7 +32,8 @@
 								],
 								"minecraft:equippable": {
 									"slot": "head",
-									"camera_overlay": "survisland:item/poisson_papillon"
+									"camera_overlay": "survisland:item/poisson_papillon",
+									"equip_sound": "minecraft:item.armor.equip_generic"
 								},
 								"minecraft:item_model": "survisland:poisson_papillon",
 								"minecraft:item_name": {

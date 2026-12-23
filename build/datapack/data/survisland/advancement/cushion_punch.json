@@ -4,15 +4,23 @@
 			"trigger": "minecraft:player_hurt_entity",
 			"conditions": {
 				"player": {
-					"type_specific/player": {
-						"gamemode": [
-							"creative"
-						]
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"type_specific/player": {
+							"gamemode": [
+								"creative"
+							]
+						}
 					}
 				},
 				"entity": {
-					"entity_type": "minecraft:interaction",
-					"nbt": "{Tags:[\"survisland.cushion\"]}"
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"entity_type": "minecraft:interaction",
+						"nbt": "{Tags:[\"survisland.cushion\"]}"
+					}
 				}
 			}
 		}

@@ -6,9 +6,9 @@
 				{
 					"type": "minecraft:item",
 					"name": "minecraft:painting",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_components",
+							"type": "minecraft:set_components",
 							"components": {
 								"minecraft:painting/variant": "survisland:cadre_m4_puni",
 								"minecraft:item_model": "survisland:cadre_m4_puni",

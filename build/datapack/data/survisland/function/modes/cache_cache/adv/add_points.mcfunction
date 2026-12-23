@@ -1,7 +1,7 @@
 
 #> survisland:modes/cache_cache/adv/add_points
 #
-# @within	survisland:modes/cache_cache/adv/killed_player
+# @within	(public)
 #
 
 execute if entity @s[team=mAkijan] run scoreboard players add #mAkijan_points survisland.data 10

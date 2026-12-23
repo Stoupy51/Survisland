@@ -6,9 +6,9 @@
 				{
 					"type": "minecraft:item",
 					"name": "minecraft:apple",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_components",
+							"type": "minecraft:set_components",
 							"components": {
 								"minecraft:lore": [
 									{
@@ -22,7 +22,9 @@
 										{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}
 									]
 								],
-								"minecraft:consumable": {},
+								"minecraft:consumable": {
+									"sound": "minecraft:entity.generic.eat"
+								},
 								"minecraft:food": {
 									"nutrition": 6,
 									"saturation": 7

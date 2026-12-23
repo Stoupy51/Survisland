@@ -6,13 +6,14 @@
 				{
 					"type": "minecraft:item",
 					"name": "minecraft:chainmail_leggings",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_components",
+							"type": "minecraft:set_components",
 							"components": {
 								"minecraft:equippable": {
 									"slot": "legs",
-									"asset_id": "survisland:abyssion_skeleton"
+									"asset_id": "survisland:abyssion_skeleton",
+									"equip_sound": "minecraft:item.armor.equip_generic"
 								},
 								"minecraft:item_model": "minecraft:chainmail_leggings",
 								"minecraft:item_name": {

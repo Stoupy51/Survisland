@@ -29,7 +29,9 @@
 					}
 				]
 			],
-			"minecraft:consumable": {},
+			"minecraft:consumable": {
+				"sound": "minecraft:entity.generic.eat"
+			},
 			"minecraft:food": {
 				"nutrition": 6,
 				"saturation": 7

@@ -1,12 +1,13 @@
-[
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:flambeau"
-		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+{
+	"type": "minecraft:sequence",
+	"functions": [
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:flambeau"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -18,16 +19,14 @@
 					}
 				}
 			}
-		]
-	},
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:flambeau_on"
 		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:flambeau_on"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -39,6 +38,6 @@
 					}
 				}
 			}
-		]
-	}
-]
+		}
+	]
+}

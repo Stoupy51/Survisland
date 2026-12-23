@@ -1,12 +1,13 @@
-[
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:pendent_held"
-		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+{
+	"type": "minecraft:sequence",
+	"functions": [
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:pendent_held"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -18,16 +19,14 @@
 					}
 				}
 			}
-		]
-	},
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:pendent_bee_fire_held"
 		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:pendent_bee_fire_held"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -39,16 +38,14 @@
 					}
 				}
 			}
-		]
-	},
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:pendent_bee_leaf_held"
 		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:pendent_bee_leaf_held"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -60,16 +57,14 @@
 					}
 				}
 			}
-		]
-	},
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:pendent_bee_water_held"
 		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:pendent_bee_water_held"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -81,16 +76,14 @@
 					}
 				}
 			}
-		]
-	},
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:netherland_pendent_held"
 		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:netherland_pendent_held"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -102,6 +95,6 @@
 					}
 				}
 			}
-		]
-	}
-]
+		}
+	]
+}

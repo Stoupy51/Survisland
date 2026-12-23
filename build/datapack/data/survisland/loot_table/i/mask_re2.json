@@ -6,9 +6,9 @@
 				{
 					"type": "minecraft:item",
 					"name": "minecraft:recovery_compass",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_components",
+							"type": "minecraft:set_components",
 							"components": {
 								"minecraft:lore": [
 									{
@@ -23,7 +23,8 @@
 									]
 								],
 								"minecraft:equippable": {
-									"slot": "head"
+									"slot": "head",
+									"equip_sound": "minecraft:item.armor.equip_generic"
 								},
 								"minecraft:item_model": "survisland:mask_re2",
 								"minecraft:item_name": {

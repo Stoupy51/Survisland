@@ -1,10 +1,10 @@
 {
 	"pack": {
-		"pack_format": 107,
+		"pack_format": 129,
 		"description": "Survisland [2.10.0] by Stoupy51",
 		"min_format": [
-			107,
-			1
+			129,
+			0
 		],
 		"max_format": [
 			1000,
@@ -14,7 +14,8 @@
 	"id": "survisland",
 	"filter": {
 		"block": [
-			{"namespace": "minecraft","path": "recipe/composter"}
+			{"namespace": "minecraft","path": "recipe/composter"},
+			{"namespace": "minecraft","path": "advancement/recipes/decorations/composter"}
 		]
 	}
 }

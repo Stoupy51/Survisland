@@ -1,12 +1,13 @@
-[
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:parchemin"
-		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+{
+	"type": "minecraft:sequence",
+	"functions": [
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:parchemin"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -18,16 +19,14 @@
 					}
 				}
 			}
-		]
-	},
-	{
-		"function": "minecraft:set_components",
-		"components": {
-			"minecraft:item_model": "survisland:deployed_parchemin"
 		},
-		"conditions": [
-			{
-				"condition": "minecraft:entity_properties",
+		{
+			"type": "minecraft:set_components",
+			"components": {
+				"minecraft:item_model": "survisland:deployed_parchemin"
+			},
+			"condition": {
+				"type": "minecraft:entity_properties",
 				"entity": "this",
 				"predicate": {
 					"equipment": {
@@ -39,6 +38,6 @@
 					}
 				}
 			}
-		]
-	}
-]
+		}
+	]
+}

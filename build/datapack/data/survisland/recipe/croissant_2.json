@@ -29,7 +29,9 @@
 					}
 				]
 			],
-			"minecraft:consumable": {},
+			"minecraft:consumable": {
+				"sound": "minecraft:entity.generic.eat"
+			},
 			"minecraft:food": {
 				"nutrition": 6,
 				"saturation": 7
@@ -54,5 +56,5 @@
 		}
 	},
 	"experience": 1.0,
-	"cookingtime": 100
+	"cookingtime": 200
 }
