@@ -21,3 +21,6 @@ execute as @e[type=marker,tag=survisland.moving_structure] at @s run function su
 execute as @a[tag=survisland.can_fart,tag=!survisland.farted,predicate=survisland:is_sneaking] at @s run function survisland:utils/fart
 tag @a[tag=survisland.farted,predicate=!survisland:is_sneaking] remove survisland.farted
 
+# Coord stick: swap hands key
+execute as @a if items entity @s weapon.offhand *[custom_data~{survisland:{coord_stick:true}}] unless items entity @s weapon.mainhand *[custom_data~{survisland:{coord_stick:true}}] at @s run function survisland:utils/coord_stick_swap
+
