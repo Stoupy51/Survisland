@@ -1,7 +1,7 @@
 
 #> survisland:_compteur
 #
-# @within	survisland:modes/marcus_truc_s9/start
+# @within	(public)
 #
 
 scoreboard players set #compteur survisland.data 4

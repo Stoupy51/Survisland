@@ -1,9 +1,7 @@
 
 #> survisland:math/get_random/
 #
-# @executed	at @e[tag=iris.ray]
-#
-# @within	survisland:modes/laser_game/shooted_base
+# @within	(public)
 #
 
 scoreboard players set #random survisland.data 0
