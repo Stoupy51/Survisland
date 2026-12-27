@@ -2,7 +2,7 @@
 #> survisland:adventure_zone/leave
 #
 # @within	survisland:adventure_zone/second
-#			survisland:adventure_zone/second [ at @s ]
+#			survisland:adventure_zone/second [ as @a[tag=...] & at @s ]
 #
 # @executed			as the player who left the zone
 # 
