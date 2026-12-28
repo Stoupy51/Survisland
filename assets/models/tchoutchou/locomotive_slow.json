@@ -93,6 +93,7 @@
 		{"from": [1.55,3.75,8.5],"to": [1.75,5,8.6],"rotation": {"angle": 0,"axis": "y","origin": [1,2,8]},"faces": {"north": {"uv": [10.25,10.12389,10.375,10.47788],"texture": "#0"},"south": {"uv": [10.625,10.12389,10.75,10.47788],"texture": "#0"},"west": {"uv": [11,10.12389,11.125,10.47788],"texture": "#0"}}}
 	],
 	"display": {
+		"gui": {"rotation": [30,45,0],"translation": [0,3.25,0],"scale": [0.98,0.98,0.98]},
 		"thirdperson_righthand": {"translation": [0,2.75,0]},
 		"ground": {"translation": [0,3.5,0]}
 	},
