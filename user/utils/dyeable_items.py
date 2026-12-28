@@ -5,12 +5,14 @@ import stouputils as stp
 from beet import ItemTag, Recipe
 from stewbeet import Item, ItemModel, JsonDict, Mem, set_json_encoder
 
+from user.database.modules.splatoon import WEAPONS
 
-# Makes parchemins & cushions tintables (dye recipes, cauldron washing, tinted item models)
+
+# Makes parchemins, cushions & Splatoon weapons tintables (dye recipes, cauldron washing, tinted item models)
 def main() -> None:
 	ns: str = Mem.ctx.project_id
 
-	# Make parchemins & cushions tintables
+	# The Splatoon weapons share the base item of the parchemins
 	# Dyeing is a "minecraft:crafting_dye" recipe per item, washing in a cauldron is the #minecraft:cauldron_can_remove_dye tag
 	parchemin = Item.from_id("parchemin")
 	cushion = Item.from_id("cushion")
@@ -26,6 +28,9 @@ def main() -> None:
 	add_dye_tint("parchemin", [0.780, 0.737, 0.647])
 	add_dye_tint("deployed_parchemin", [0.780, 0.737, 0.647])
 	add_dye_tint("cushion", [1.0, 1.0, 1.0])
+	for weapon in WEAPONS:
+		if weapon in Mem.definitions:
+			add_dye_tint(weapon, [0.955, 0.557, 0.094])
 
 
 # Inject a dye tint into every model entry of an already-generated items/ definition (keeps hand_model selects intact)

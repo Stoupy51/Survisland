@@ -1,0 +1,9 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "survisland:item/splatoon_splatterscope",
+		"tints": [
+			{"type": "minecraft:dye","default": [0.955,0.557,0.094]}
+		]
+	}
+}

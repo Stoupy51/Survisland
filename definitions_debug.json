@@ -3549,6 +3549,45 @@
 		},
 		"skip_gives": false
 	},
+	"splatoon_gun": {
+		"id": "splatoon_gun",
+		"base_item": "minecraft:warped_fungus_on_a_stick",
+		"manual_category": "misc",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:splatoon_gun",
+			"item_name": {"text": "Splatoon Gun"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"splatoon_gun": true},"smithed": {"id": "survisland:splatoon_gun","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"splatoon_roller": {
+		"id": "splatoon_roller",
+		"base_item": "minecraft:warped_fungus_on_a_stick",
+		"manual_category": "misc",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:splatoon_roller",
+			"item_name": {"text": "Splatoon Roller"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"splatoon_roller": true},"smithed": {"id": "survisland:splatoon_roller","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"splatoon_splatterscope": {
+		"id": "splatoon_splatterscope",
+		"base_item": "minecraft:warped_fungus_on_a_stick",
+		"manual_category": "misc",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:splatoon_splatterscope",
+			"item_name": {"text": "Splatoon Splatterscope"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"splatoon_splatterscope": true},"smithed": {"id": "survisland:splatoon_splatterscope","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
 	"black_hole": {
 		"id": "black_hole",
 		"base_item": "minecraft:recovery_compass",

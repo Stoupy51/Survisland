@@ -79,6 +79,7 @@ meta:
             lespetitstravaux: {"sounds": False, "items": True}
             blockguessr: {"items": True}
             mario_galaxy: {"items": True}
+            splatoon: {"items": True}
             # Only sounds
             manoir: {"sounds": False}
             traprace: {"sounds": True}
