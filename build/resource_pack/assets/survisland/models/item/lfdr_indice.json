@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/echo_shard",
+	"textures": {
+		"layer0": "survisland:item/lfdr_indice"
+	}
+}

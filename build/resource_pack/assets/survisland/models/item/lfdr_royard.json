@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/heart_of_the_sea",
+	"textures": {
+		"layer0": "survisland:item/lfdr_royard"
+	}
+}

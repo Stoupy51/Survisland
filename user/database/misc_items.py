@@ -45,6 +45,7 @@ def main() -> None:
 	Item(id="piece_sos", manual_category="misc", components={"item_name": {"text":"Pièce SOS","color":"light_purple","italic":False}})
 	Item(id="jester_token", manual_category="misc")
 	Item(id="grimoire", manual_category="misc")
+	Item(id="corne_de_brume", manual_category="misc",components={"lore": [{"text":"Made by Fhara","color":"gold","italic":False}],"item_name": {"text":"Corne de Brume","color":"gold","italic":False}})
 
 	# For Village Schtroumpf
 	Item(id="str_preuve", manual_category="misc")

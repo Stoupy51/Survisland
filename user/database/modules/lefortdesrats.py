@@ -1,6 +1,6 @@
 
 # Imports
-from stewbeet import Item, JsonDict, Mem
+from stewbeet import Item, JsonDict, Mem, Painting, PaintingData
 
 
 # Main function
@@ -26,3 +26,14 @@ def main() -> None:
 	Item(id="signe_taureau", base_item="minecraft:blue_dye")
 	Item(id="signe_tigre", base_item="minecraft:white_dye")
 
+	Item(id="lfdr_indice", base_item="minecraft:echo_shard")
+	Item(id="lfdr_royard", base_item="minecraft:heart_of_the_sea")
+
+	# Add Blockguessr screenshot
+	for item in ("lfdr_blockguessr",):
+		Painting(id=item, painting_data=PaintingData(
+			texture=f"lefortdesrats/{item}",
+			author={"text":"Artyu","color":"yellow"},
+			width=4,
+			height=2
+		))

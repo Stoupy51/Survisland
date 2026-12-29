@@ -2133,6 +2133,19 @@
 		},
 		"skip_gives": false
 	},
+	"corne_de_brume": {
+		"id": "corne_de_brume",
+		"base_item": "minecraft:recovery_compass",
+		"manual_category": "misc",
+		"recipes": [],
+		"components": {
+			"lore": [{"text": "Made by Fhara","color": "gold","italic": false},["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"item_name": {"text": "Corne de Brume","color": "gold","italic": false},
+			"item_model": "survisland:corne_de_brume",
+			"custom_data": {"survisland": {"corne_de_brume": true},"smithed": {"id": "survisland:corne_de_brume","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
 	"str_preuve": {
 		"id": "str_preuve",
 		"base_item": "minecraft:recovery_compass",
@@ -3306,6 +3319,50 @@
 			"custom_data": {"survisland": {"signe_tigre": true},"smithed": {"id": "survisland:signe_tigre","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
 		},
 		"skip_gives": false
+	},
+	"lfdr_indice": {
+		"id": "lfdr_indice",
+		"base_item": "minecraft:echo_shard",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_indice",
+			"item_name": {"text": "Lfdr Indice"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_indice": true},"smithed": {"id": "survisland:lfdr_indice","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"lfdr_royard": {
+		"id": "lfdr_royard",
+		"base_item": "minecraft:heart_of_the_sea",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_royard",
+			"item_name": {"text": "Lfdr Royard"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_royard": true},"smithed": {"id": "survisland:lfdr_royard","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"lfdr_blockguessr": {
+		"id": "lfdr_blockguessr",
+		"base_item": "minecraft:painting",
+		"recipes": [],
+		"components": {
+			"painting/variant": "survisland:lfdr_blockguessr",
+			"item_model": "survisland:lfdr_blockguessr",
+			"item_name": {"text": "Lfdr Blockguessr"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_blockguessr": true},"smithed": {"id": "survisland:lfdr_blockguessr","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false,
+		"painting_data": {
+			"texture": "lefortdesrats/lfdr_blockguessr",
+			"author": {"text": "Artyu","color": "yellow"},
+			"title": {"text": "Lfdr Blockguessr"},
+			"width": 4,
+			"height": 2
+		}
 	},
 	"kokodr_crigolo": {
 		"id": "kokodr_crigolo",
