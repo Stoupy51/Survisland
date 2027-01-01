@@ -10,17 +10,22 @@
 						{
 							"type": "minecraft:set_components",
 							"components": {
-								"minecraft:item_model": "survisland:lfdr_indice",
-								"minecraft:item_name": {
-									"text": "Lfdr Indice"
-								},
 								"minecraft:lore": [
+									{
+										"text": "Made by Timocafe",
+										"color": "dark_purple",
+										"italic": false
+									},
 									[
 										"",
 										{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},
 										{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}
 									]
 								],
+								"minecraft:item_model": "survisland:lfdr_indice",
+								"minecraft:item_name": {
+									"text": "Lfdr Indice"
+								},
 								"minecraft:custom_data": {
 									"survisland": {
 										"lfdr_indice": true

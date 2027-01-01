@@ -3325,9 +3325,9 @@
 		"base_item": "minecraft:echo_shard",
 		"recipes": [],
 		"components": {
+			"lore": [{"text": "Made by Timocafe","color": "dark_purple","italic": false},["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
 			"item_model": "survisland:lfdr_indice",
 			"item_name": {"text": "Lfdr Indice"},
-			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
 			"custom_data": {"survisland": {"lfdr_indice": true},"smithed": {"id": "survisland:lfdr_indice","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
 		},
 		"skip_gives": false
@@ -3337,9 +3337,9 @@
 		"base_item": "minecraft:heart_of_the_sea",
 		"recipes": [],
 		"components": {
+			"lore": [{"text": "Made by Timocafe","color": "dark_purple","italic": false},["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
 			"item_model": "survisland:lfdr_royard",
 			"item_name": {"text": "Lfdr Royard"},
-			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
 			"custom_data": {"survisland": {"lfdr_royard": true},"smithed": {"id": "survisland:lfdr_royard","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
 		},
 		"skip_gives": false
@@ -3363,6 +3363,66 @@
 			"width": 4,
 			"height": 2
 		}
+	},
+	"lfdr_map": {
+		"id": "lfdr_map",
+		"base_item": "minecraft:paper",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_map",
+			"item_name": {"text": "Lfdr Map"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_map": true},"smithed": {"id": "survisland:lfdr_map","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"lfdr_floor_0": {
+		"id": "lfdr_floor_0",
+		"base_item": "minecraft:paper",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_floor_0",
+			"item_name": {"text": "Lfdr Floor 0"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_floor_0": true},"smithed": {"id": "survisland:lfdr_floor_0","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"lfdr_floor_1": {
+		"id": "lfdr_floor_1",
+		"base_item": "minecraft:paper",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_floor_1",
+			"item_name": {"text": "Lfdr Floor 1"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_floor_1": true},"smithed": {"id": "survisland:lfdr_floor_1","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"lfdr_floor_2": {
+		"id": "lfdr_floor_2",
+		"base_item": "minecraft:paper",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_floor_2",
+			"item_name": {"text": "Lfdr Floor 2"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_floor_2": true},"smithed": {"id": "survisland:lfdr_floor_2","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
+	},
+	"lfdr_floor_3": {
+		"id": "lfdr_floor_3",
+		"base_item": "minecraft:paper",
+		"recipes": [],
+		"components": {
+			"item_model": "survisland:lfdr_floor_3",
+			"item_name": {"text": "Lfdr Floor 3"},
+			"lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "survisland:tooltip"},{"text": "뀁Survisland","italic": false,"color": "white","font": "survisland:tooltip"}]],
+			"custom_data": {"survisland": {"lfdr_floor_3": true},"smithed": {"id": "survisland:lfdr_floor_3","origin": "survisland","ignore": {"functionality": true,"crafting": true}}}
+		},
+		"skip_gives": false
 	},
 	"kokodr_crigolo": {
 		"id": "kokodr_crigolo",

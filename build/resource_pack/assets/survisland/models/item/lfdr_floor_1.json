@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/paper",
+	"textures": {
+		"layer0": "survisland:item/lfdr_floor_1"
+	}
+}
