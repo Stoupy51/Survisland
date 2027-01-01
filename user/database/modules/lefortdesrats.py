@@ -26,8 +26,8 @@ def main() -> None:
 	Item(id="signe_taureau", base_item="minecraft:blue_dye")
 	Item(id="signe_tigre", base_item="minecraft:white_dye")
 
-	Item(id="lfdr_indice", base_item="minecraft:echo_shard")
-	Item(id="lfdr_royard", base_item="minecraft:heart_of_the_sea")
+	Item(id="lfdr_indice", base_item="minecraft:echo_shard", components={"lore": [{"text":"Made by Timocafe","color":"dark_purple","italic":False}]})
+	Item(id="lfdr_royard", base_item="minecraft:heart_of_the_sea", components={"lore": [{"text":"Made by Timocafe","color":"dark_purple","italic":False}]})
 
 	# Add Blockguessr screenshot
 	for item in ("lfdr_blockguessr",):
@@ -37,3 +37,8 @@ def main() -> None:
 			width=4,
 			height=2
 		))
+
+	# Item de carte du fort
+	Item(id="lfdr_map", base_item="minecraft:paper")
+	for i in range(4):
+		Item(id=f"lfdr_floor_{i}", base_item="minecraft:paper")
